@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoist — hidden flags into Flagsmith</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script>
+    window.HOIST = { uiKey: "__HOIST_UI_KEY__", mode: "__HOIST_MODE__" };
+  </script>
+</head>
+<body>
+  <div id="replay-banner" class="banner replay" hidden>Replay of a real run. Nothing is executed; approve buttons step through what happened.</div>
+  <header class="top">
+    <div class="brand"><span class="logo">⇡</span> Hoist</div>
+    <nav id="steps" class="steps" aria-label="Stages"></nav>
+    <div id="run-pill" class="run-pill"></div>
+  </header>
+  <div class="layout">
+    <main id="main" tabindex="-1"></main>
+    <aside class="timeline">
+      <h2>What Hoist did</h2>
+      <p class="muted small">Every MCP call, CLI command, API call, GitHub action and approval.</p>
+      <ol id="timeline"></ol>
+    </aside>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Replay a recorded real run. No keys needed. For live mode, run locally with a filled-in .env.
+services:
+  hoist:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      HOIST_MODE: replay

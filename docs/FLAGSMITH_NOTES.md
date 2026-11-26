@@ -1,35 +1,75 @@
 # Flagsmith notes (verified against the real service)
 
 Every item marked VERIFY in the spec is checked here, with the date and exact output.
-Status: ☐ not checked · ✅ matches spec · ⚠️ differs (see note)
+Status: ☐ not checked · ✅ matches spec · ⚠️ differs (see note) · 🔑 needs real keys
 
-## Account
-- Organisation id: ☐
-- Project `hoist-demo` id: ☐
-- Environments (development / staging / production) + server keys created: ☐
+## Account 🔑
+- ☐ Organisation id
+- ☐ Project `hoist-demo` id
+- ☐ Environments (development / staging / production) + server keys created
 
-## Admin API (`Authorization: Api-Key <key>`)
+## MCP server — verified 2026-11-26 (no key needed to list tools)
+- ✅ Launch over stdio works exactly as in the spec:
+  `TRANSPORT=stdio FLAGSMITH_API_TOKEN=<key> uvx --from "git+https://github.com/Flagsmith/flagsmith.git@main#subdirectory=mcp" flagsmith-mcp`
+- Server reports `name='Flagsmith' version='3.4.11'`, **54 tools**. Full schemas: [`docs/mcp_tools.json`](mcp_tools.json).
+- ✅ With an invalid token a call returns `isError=True` with text
+  `HTTP error 401: Unauthorized - {'detail': 'Valid Master API Key not found.'}` — the token must be an
+  **Organisation API key** ("Master API Key").
+- ⚠️ The server prints one log line to stdout at startup; the MCP client logs a JSON parse warning for it and carries on. Harmless.
+- ⚠️ MCP SDK (python `mcp` package, installed version) uses snake_case attributes: `init.server_info`, `tool.input_schema`, `result.is_error`.
+
+### Tools Hoist uses (name → required params)
+| Need | MCP tool | Required |
+|---|---|---|
+| list environments | `list_project_environments` | `id` (project) |
+| find features (+ env state) | `list_project_features` | `project_pk` (+ `environment`=env id, `search`) |
+| create feature | `create_feature` | `project_pk`, `name` (+ `type`, `default_enabled`, `initial_value`, `description`, `tags`=[tag ids]) |
+| tag a feature | `update_feature` | `id__path`, `project_pk` (+ `tags`=[ids]) |
+| set env default enabled/value | `update_environment_feature_state` | `environment_api_key`, `id__path` (feature-state id), `feature` (+ `enabled`, `feature_state_value`, `multivariate_feature_state_values`) |
+| create segment | `create_project_segment` | `project_pk`, `name`, `rules` (operators include `IN`) |
+| list segments | `list_project_segments` | `project_pk` (+ `q`) |
+| segment override | `create_segment_override` | `environment_api_key`, `feature_pk`, `feature_state_value` (+ `enabled`, `feature_segment`={segment, priority}) |
+| list overrides | `list_feature_segments` | `environment`, `feature` |
+| MV option | `create_feature_multivariate_option` | `feature_pk`, `project_pk`, `feature` (+ `type`, `string_value`, `default_percentage_allocation`, `key`) |
+| metrics | `create_metric`, `list_metrics` | `environment_api_key`, `name`, `definition` |
+| experiment | `create_experiment` | `environment_api_key`, `feature`, `hypothesis`, `name` (+ `metrics`, `experiment_rollout`) |
+| exposures | `get_experiment_exposures` | `environment_api_key`, `experiment_id` |
+| results | `get_experiment_results` | `environment_api_key`, `experiment_id` |
+
+### Gaps → Admin API fallback (logged in MCP_FALLBACKS.md)
+- No tool to **create or list tags**.
+- No tool to **start** (or stop) an experiment; `update_experiment` only changes name/hypothesis.
+- No tool to **refresh** experiment results.
+- ⚠️ `create_metric` lists `definition` as required but its schema has no `definition` property. 🔑 Check on first real call whether it is passed through; fall back if not.
+- ⚠️ `create_metric.direction` enum is `up | down | informational` → **`down` is valid** (spec VERIFY answered from the schema). `create_experiment.metrics[].expected_direction` is `increase | decrease | not_increase | not_decrease`.
+- `create_experiment.experiment_rollout` = `{enabled, rollout_percentage, feature_state_value:{type,value}, multivariate_feature_state_values:[{multivariate_feature_option, percentage_allocation}], audience?}`; `status` enum `created | running | paused | completed`.
+
+## CLI — verified 2026-11-26
+- ✅ `flagsmith version v2.0.0` (installed via `brew install Flagsmith/tap/flagsmith`, a cask)
+- ⚠️ Commands differ from the spec:
+  - `flagsmith feature create <name> [--description] [--enabled] [--value] [--variants @file|-|json]`
+  - `flagsmith feature variant add <feature> --value V [--key K] [--type string|integer|boolean] [--weight N]`
+  - `flagsmith feature get <feature>`
+  - **Per-environment state** is `flagsmith flag update <feature> [--enable|--disable] [--value V --type T] [--segment id|name] [--identifier id] [--weight key=pct,...]`
+  - `flagsmith evaluate [feature] --identity ID --trait k=v` — independent evaluation check
+  - `flagsmith api <path>` — Admin API with the CLI's credentials; paths include `api/v1/…`
+  - Global: `--json`, `--jq`, `--no-input`, `--yes`, `-p/--project`, `-e/--environment` (**client-side** key), `--api-url` (default `https://api.flagsmith.com`, **no** `/api/v1/` suffix)
+- ⚠️ **No experiment commands** in the CLI. Hoist uses MCP for experiments and the Admin API for the missing start step.
+
+## SDK — verified 2026-11-26 (flagsmith 6.7.0 installed)
+- ✅ `Flagsmith(environment_key, api_url, enable_local_evaluation, enable_events, event_processor_config, default_flag_handler, ...)`
+- ✅ Default handler parameter is **`default_flag_handler: Callable[[str], DefaultFlag]`**; `DefaultFlag(enabled, value, is_default=True)`
+- ✅ `EventProcessorConfig(events_api_url='https://events.api.flagsmith.com/', max_buffer_items=1000, flush_interval_seconds=10.0)`
+- ✅ `get_experiment_flag(feature_name, identifier, traits=None)` — raises `ValueError` unless `enable_events=True`. Sends the exposure only if the flag exists, is enabled, the identity is in a running experiment and has a variant.
+- ✅ `track_event(event, identifier=None, value=None, traits=None, metadata=None)`
+- ✅ `Flags.is_feature_enabled / get_feature_value / get_flag`; `Flag.variant`, `Flag.experiment`
+
+## Admin API 🔑
 - ☐ `GET projects/` smoke test
-- ☐ `POST projects/{id}/features/` body fields
-- ☐ `POST projects/{id}/segments/` rule JSON shape (`IN` on `user_id`)
-- ☐ `POST projects/{id}/tags/`
-- ☐ `PATCH api/__future__/environments/{key}/features/{id}/` (enabled, value, segment overrides, MV weights)
+- ☐ `POST projects/{id}/features/` body
+- ☐ `POST projects/{id}/tags/` (fallback — no MCP tool)
+- ☐ experiments `start` / `results/refresh` (fallback — no MCP tool); raw results response saved below
 - ☐ `GET environments/{key}/warehouse-connections/`
-- ☐ `POST experiment-metrics/` — does `"direction": "down"` work?
-- ☐ experiments create / start / results refresh / results — raw results response saved below
 
-## CLI
-- ✅ version: `flagsmith version v2.0.0` (installed 2026-11-26 via `brew install Flagsmith/tap/flagsmith`, a cask)
-- ☐ `flagsmith feature create/variant add/get` exact flags
-
-## MCP server
-- ☐ launch command works over stdio
-- ☐ API URL env var name for self-hosted
-- ☐ tool list (written automatically on first run of `mcp_client.py`)
-
-## SDK
-- ☐ default flag handler parameter name
-- ☐ `get_experiment_flag` / `track_event` / `EventProcessorConfig` names
-
-## Experimentation on free plan
+## Experimentation on free plan 🔑
 - ☐ available? warehouse connected?

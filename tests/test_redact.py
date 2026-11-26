@@ -37,3 +37,9 @@ def test_redact_structures():
     assert out["GITHUB_TOKEN"] == REDACTED
     assert out["args"] == [REDACTED]
     assert out["n"] == 3
+
+
+def test_plain_prose_with_token_word_is_not_redacted():
+    assert redact_text("single-use token, 10 min") == "single-use token, 10 min"
+    assert "sk-x" not in redact_text('os.getenv("API_TOKEN", "abcdefghijk")')
+    assert "abcdefghijk" not in redact_text('os.getenv("API_TOKEN", "abcdefghijk")')

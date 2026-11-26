@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hoist",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "uvicorn", "hoist.api:app", "--port", "8000"],
+      "port": 8000
+    },
+    {
+      "name": "hoist-ui-dev-fakes",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "python", "tests/ui_dev_server.py"],
+      "port": 8765
+    }
+  ]
+}

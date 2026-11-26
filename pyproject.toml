@@ -42,3 +42,11 @@ addopts = "-m 'not live'"
 line-length = 100
 target-version = "py311"
 extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+# return codes of subprocess.run are checked explicitly; implicit concatenation is used for long text
+extend-ignore = ["PLW1510", "ISC004"]
+
+[tool.ruff.lint.per-file-ignores]
+"hoist/migrate/hoist_flags_template.py" = ["F821"]  # placeholders filled in by rewrite.render_helper
+"tests/*" = ["RUF059", "RUF015"]

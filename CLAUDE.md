@@ -27,7 +27,7 @@ Build window Nov 26 08:00 IST → Nov 29 20:00 IST. **Feature freeze Nov 29 12:0
 Find → Migrate ✋ → Prove (parity + tests) → PR ✋ → Experiment ✋ → Review → Ship ✋ + cleanup PR ✋.
 
 ## Stack
-Python 3.11+ (uv), FastAPI, React+Vite UI in `ui/`, tree-sitter-python, flagsmith>=6.3.0,
+Python 3.11+ (uv), FastAPI, plain HTML+JS UI in `ui/`, tree-sitter-python, flagsmith>=6.3.0,
 MCP Python SDK (stdio), httpx, scipy, pytest (`-m live` for network tests).
 
 ## Commands
@@ -35,5 +35,17 @@ MCP Python SDK (stdio), httpx, scipy, pytest (`-m live` for network tests).
 - `uv run pytest` — unit tests (live tests excluded by default)
 - `uv run uvicorn hoist.api:app --reload` — backend
 
-## Learned since the spec
-- (add verified facts here)
+## Layout notes (where things differ from the spec's file list)
+- Redaction lives in `hoist/redact.py` (used by `hoist/llm.py`, the classifier and the run log).
+- `hoist/services.py` holds the outside-world clients; tests and `tests/ui_dev_server.py` swap in fakes.
+- `hoist/store.py` owns the artifacts layout and the run bundle the UI renders (live and replay).
+- UI is plain HTML + JS in `ui/` (spec allows this when time is short), served by FastAPI at `/`.
+- `tests/ui_dev_server.py` = UI development only, fake Flagsmith, temp dir. **Never record the demo from it.**
+
+## Learned since the spec (verified 2026-11-26; details in docs/FLAGSMITH_NOTES.md)
+- MCP server v3.4.11 has 54 tools but **no tag tools and no experiment start/refresh** → Admin API fallback, logged in docs/MCP_FALLBACKS.md.
+- MCP token must be an Organisation ("Master") API key. `create_metric.direction` accepts `down`.
+- CLI v2 has **no experiment commands**; per-env state is `flagsmith flag update`. CLI `FLAGSMITH_API_URL` is the bare host (no `/api/v1/`). Headless auth: `FLAGSMITH_API_KEY` in `prefix.secret` form.
+- SDK 6.7.0: default handler param is `default_flag_handler`; `get_experiment_flag` only records an exposure when the identity gets a **variant** → both arms are explicit variants (`control`, `treatment`).
+- Rewrites are done by **code** from tree-sitter nodes (exact). The LLM only gets what code skipped, under exact-once + parse + compile checks.
+- Healthy scenario at N=4,000 reaches 95% win probability only ~50% of the time; the UI defaults healthy to N=12,000. The simulator uses local evaluation so variant lookups don't use up the free plan's request quota.

@@ -28,7 +28,7 @@ _VALUE_PATTERNS = [
 ]
 _URL_CREDS = re.compile(r"(\b[a-z][a-z0-9+.\-]*://)([^/\s:@]+):([^/\s@]+)@", re.IGNORECASE)
 _ASSIGN = re.compile(
-    r"""(?P<name>\b[A-Za-z_][A-Za-z0-9_]*)(?P<sep>\s*[:=]\s*|\s*,\s*)(?P<q>["']?)(?P<val>[^"'\s,)]+)(?P=q)"""
+    r"""(?P<name>\b[A-Za-z_][A-Za-z0-9_]*)(?P<nq>["']?)(?P<sep>\s*[:=]\s*|\s*,\s*)(?P<q>["']?)(?P<val>[^"'\s,)]+)(?P=q)"""
 )
 
 REDACTED = "[REDACTED]"
@@ -50,8 +50,10 @@ def redact_text(text: str) -> str:
         out = pat.sub(REDACTED, out)
 
     def _assign(m: re.Match) -> str:
+        if "," in m.group("sep") and not m.group("q"):
+            return m.group(0)  # `name, value` only counts in getenv("NAME", "value") form (quoted)
         if is_secret_name(m.group("name")):
-            return f"{m.group('name')}{m.group('sep')}{m.group('q')}{REDACTED}{m.group('q')}"
+            return f"{m.group('name')}{m.group('nq')}{m.group('sep')}{m.group('q')}{REDACTED}{m.group('q')}"
         return m.group(0)
 
     return _ASSIGN.sub(_assign, out)
