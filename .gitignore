@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+workspace/
+node_modules/
+ui/dist/
+.DS_Store
+*.pdf
