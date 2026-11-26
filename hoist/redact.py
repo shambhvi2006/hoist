@@ -14,7 +14,7 @@ SECRET_NAME_RE = re.compile(
     r"|^DATABASE_URL$|_URI$|_URL$",
     re.IGNORECASE,
 )
-INFRA_NAME_RE = re.compile(r"(^|_)(HOST|PORT|PATH|DIR|URL|URI|ENDPOINT|BUCKET|REGION)($|_)", re.I)
+INFRA_NAME_RE = re.compile(r"(^|_)(HOST|PORT|PATH|DIR|URL|URI|ENDPOINT|BUCKET|REGION)($|_)", re.IGNORECASE)
 
 _VALUE_PATTERNS = [
     re.compile(r"\bser\.[A-Za-z0-9]{10,}"),  # Flagsmith server key
@@ -26,7 +26,7 @@ _VALUE_PATTERNS = [
     re.compile(r"(?i)Api-Key\s+[A-Za-z0-9._\-]{8,}"),
     re.compile(r"(?i)Bearer\s+[A-Za-z0-9._\-]{8,}"),
 ]
-_URL_CREDS = re.compile(r"(\b[a-z][a-z0-9+.\-]*://)([^/\s:@]+):([^/\s@]+)@", re.I)
+_URL_CREDS = re.compile(r"(\b[a-z][a-z0-9+.\-]*://)([^/\s:@]+):([^/\s@]+)@", re.IGNORECASE)
 _ASSIGN = re.compile(
     r"""(?P<name>\b[A-Za-z_][A-Za-z0-9_]*)(?P<sep>\s*[:=]\s*|\s*,\s*)(?P<q>["']?)(?P<val>[^"'\s,)]+)(?P=q)"""
 )

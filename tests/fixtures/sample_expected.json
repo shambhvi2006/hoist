@@ -1,0 +1,126 @@
+{
+  "_comment": "Hand-checked expected scan of tests/fixtures/sample_app. Reviewed line by line against the fixture source and env files.",
+  "excluded": [
+    "DATABASE_URL",
+    "PORT",
+    "SECRET_KEY",
+    "STRIPE_API_KEY"
+  ],
+  "flags": {
+    "APP_L36_EMAIL_ALLOWLIST": {
+      "flagsmith_name": "app_l36_email_allowlist",
+      "kind": "user_list",
+      "rule_match": true,
+      "user_ids": [
+        "ceo@example.com",
+        "cto@example.com"
+      ],
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "production": false,
+        "staging": false
+      }
+    },
+    "BANNER_TEXT": {
+      "flagsmith_name": "banner_text",
+      "kind": "config_value",
+      "rule_match": true,
+      "user_ids": null,
+      "value_type": "str",
+      "values": {
+        "development": "Welcome to the shop",
+        "production": "Free shipping this week",
+        "staging": "Welcome to the shop"
+      }
+    },
+    "BETA_USER_IDS": {
+      "flagsmith_name": "beta_user_ids",
+      "kind": "user_list",
+      "rule_match": true,
+      "user_ids": [
+        "1009",
+        "4821",
+        "77"
+      ],
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "production": false,
+        "staging": false
+      }
+    },
+    "ENABLE_NEW_SEARCH": {
+      "flagsmith_name": "new_search",
+      "kind": "release_toggle",
+      "rule_match": true,
+      "user_ids": null,
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "production": true,
+        "staging": true
+      }
+    },
+    "FEATURE_NEW_CHECKOUT": {
+      "flagsmith_name": "new_checkout",
+      "kind": "release_toggle",
+      "rule_match": true,
+      "user_ids": null,
+      "value_type": "bool",
+      "values": {
+        "development": true,
+        "production": false,
+        "staging": true
+      }
+    },
+    "MAINTENANCE_MODE": {
+      "flagsmith_name": "maintenance_mode",
+      "kind": "ops_switch",
+      "rule_match": true,
+      "user_ids": null,
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "production": false,
+        "staging": false
+      }
+    },
+    "MAX_UPLOAD_MB": {
+      "flagsmith_name": "max_upload_mb",
+      "kind": "config_value",
+      "rule_match": true,
+      "user_ids": null,
+      "value_type": "int",
+      "values": {
+        "development": 50,
+        "production": 100,
+        "staging": 50
+      }
+    },
+    "RECS_ALGO": {
+      "flagsmith_name": "recs_algo",
+      "kind": "config_value",
+      "rule_match": false,
+      "user_ids": null,
+      "value_type": "str",
+      "values": {
+        "development": "v1",
+        "production": "v2",
+        "staging": "v1"
+      }
+    },
+    "SHOW_PROMO_BANNER": {
+      "flagsmith_name": "show_promo_banner",
+      "kind": "release_toggle",
+      "rule_match": true,
+      "user_ids": null,
+      "value_type": "bool",
+      "values": {
+        "development": true,
+        "production": false,
+        "staging": true
+      }
+    }
+  }
+}

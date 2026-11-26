@@ -1,0 +1,4 @@
+app = "shop"
+[env]
+  MAINTENANCE_MODE = "false"
+  RECS_ALGO = "v2"

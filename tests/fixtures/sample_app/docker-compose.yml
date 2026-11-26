@@ -1,0 +1,6 @@
+services:
+  web:
+    image: shop
+    environment:
+      - FEATURE_NEW_CHECKOUT=true
+      - MAINTENANCE_MODE=false

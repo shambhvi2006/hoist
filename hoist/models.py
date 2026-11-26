@@ -32,6 +32,7 @@ class FlagCandidate(BaseModel):
     kind: FlagKind
     value_type: ValueType
     values: dict[str, Any] = Field(default_factory=dict)  # env -> value; missing env = None
+    value_sources: dict[str, str] = Field(default_factory=dict)  # env -> file / "code default"
     user_ids: list[str] | None = None
     occurrences: list[Occurrence] = Field(default_factory=list)
     confidence: float = 1.0  # 1.0 for rule matches; LLM-classified < 1.0

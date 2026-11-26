@@ -11,3 +11,4 @@ node_modules/
 ui/dist/
 .DS_Store
 *.pdf
+!tests/fixtures/**/.env.*
