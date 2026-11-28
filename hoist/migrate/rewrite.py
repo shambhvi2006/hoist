@@ -20,7 +20,7 @@ from typing import Any
 from hoist.llm import LLM
 from hoist.models import FlagCandidate, FlagKind, MigrationPlan, Occurrence
 from hoist.scan.candidates import CODE_DEFAULT
-from hoist.scan.python_scanner import _PARSER, EnvRead, scan_python, text, walk
+from hoist.scan.python_scanner import _PARSER, EnvRead, is_settings_file, scan_python, text, walk
 
 USAGE_PATTERNS = {"constant", "settings.attr", 'app.config["X"]', "app.config.get"}
 TEMPLATE = Path(__file__).with_name("hoist_flags_template.py")
@@ -83,7 +83,9 @@ def targets(c: FlagCandidate) -> list[Occurrence]:
         return [o for o in c.occurrences if " in " in o.pattern]
     usages = [o for o in c.occurrences if o.pattern in USAGE_PATTERNS]
     if usages:
-        return usages
+        # A bare constant inside a settings module runs once, at import, and reads the module's own
+        # variable (tests reload the module with a patched env). Leave those; rewrite runtime reads.
+        return [o for o in usages if not (o.pattern == "constant" and is_settings_file(o.file))]
     return [o for o in c.occurrences if is_env_read(o)]  # inline reads with no constant
 
 
@@ -129,7 +131,7 @@ def render_helper(plan: MigrationPlan, reads: list[EnvRead]) -> str:
     by_env: dict[str, EnvRead] = {}
     for r in sorted(reads, key=lambda r: (r.alias is None, r.file, r.line)):
         by_env.setdefault(r.env_name, r)
-    env_reads, settings, user_lists, types = {}, {}, {}, {}
+    env_reads, settings, user_lists, types, attrs = {}, {}, {}, {}, {}
     for c in plan.flags:
         n = c.flagsmith_name
         types[n] = c.value_type
@@ -137,6 +139,8 @@ def render_helper(plan: MigrationPlan, reads: list[EnvRead]) -> str:
             user_lists[n] = c.user_ids or []
         elif c.source_name in by_env:
             env_reads[n] = _env_spec(by_env[c.source_name])
+            if by_env[c.source_name].alias:
+                attrs[n] = by_env[c.source_name].alias
         else:
             vals = dict(c.values)
             default = next((c.values[e] for e, s in c.value_sources.items()
@@ -148,7 +152,8 @@ def render_helper(plan: MigrationPlan, reads: list[EnvRead]) -> str:
 
     src = TEMPLATE.read_text()
     for k, v in {"__ENV_READS__": env_reads, "__SETTINGS__": settings,
-                 "__USER_LISTS__": user_lists, "__TYPES__": types}.items():
+                 "__USER_LISTS__": user_lists, "__TYPES__": types,
+                 "__SETTINGS_ATTRS__": attrs}.items():
         src = src.replace(k, lit(v))
     return src.replace("__PLAN_ID__", plan.id).replace("__COMMIT__", plan.commit_sha[:12])
 

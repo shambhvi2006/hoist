@@ -19,6 +19,10 @@ _ENV_READS: dict[str, dict[str, Any]] = __ENV_READS__
 
 # flag -> old settings/config value per environment ("default" = base class / module value)
 _SETTINGS: dict[str, dict[str, Any]] = __SETTINGS__
+# flag -> the settings attribute the old code assigned it to (e.g. Django settings.LD_X). When a
+# framework settings object is loaded, the fallback reads it there, so test overrides
+# (django.test.override_settings) keep working exactly as before the migration.
+_SETTINGS_ATTRS: dict[str, str] = __SETTINGS_ATTRS__
 
 # flag -> ids that were hard-coded in the code (now a Flagsmith segment on trait "user_id")
 _USER_LISTS: dict[str, list[str]] = __USER_LISTS__
@@ -76,7 +80,26 @@ def _old_env_value(spec: dict[str, Any]) -> Any:
     return val
 
 
+def _framework_setting(name: str) -> tuple[bool, Any]:
+    attr = _SETTINGS_ATTRS.get(name)
+    if not attr:
+        return False, None
+    try:
+        from django.conf import settings
+    except ImportError:
+        return False, None
+    if not settings.configured:  # still importing the settings module itself
+        return False, None
+    try:
+        return True, getattr(settings, attr)
+    except AttributeError:
+        return False, None
+
+
 def _old_value(name: str, user: Any = None) -> Any:
+    found, value = _framework_setting(name)
+    if found:
+        return value
     if name in _USER_LISTS:
         return user is not None and str(user) in _USER_LISTS[name]
     if name in _ENV_READS:
