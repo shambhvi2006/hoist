@@ -1,7 +1,7 @@
 {
-  "A0": {
+  "A1": {
     "status": "PASS",
-    "detail": "1 projects, CLI ok (flagsmith version v2.0.0), 54 MCP tools, SDK ok in 3 envs",
-    "seconds": 5.7
+    "detail": "23 flags match the hand-made list; 0 secrets",
+    "seconds": 0.1
   }
 }

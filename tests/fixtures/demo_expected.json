@@ -1,0 +1,307 @@
+{
+  "_comment": "Hand-made expected scan (rules only, no LLM) of shambhvi2006/linkding @ 27b7303, written from a line-by-line read of every os.getenv/os.environ call outside tests and of .env.sample, docker-compose.yml and scripts/test-environments/*/compose.yml. LD_FAVICON_PROVIDER and LD_SINGLEFILE_UBLOCK_OPTIONS have non-literal defaults and must appear only as scan notes.",
+  "excluded": [
+    "DEBUG",
+    "HOST_NAME",
+    "LD_ALLOWED_INTERNAL_HOSTS",
+    "LD_AUTH_PROXY_LOGOUT_URL",
+    "LD_AUTH_PROXY_USERNAME_HEADER",
+    "LD_CONTEXT_PATH",
+    "LD_DB_DATABASE",
+    "LD_DB_ENGINE",
+    "LD_DB_HOST",
+    "LD_DB_OPTIONS",
+    "LD_DB_PASSWORD",
+    "LD_DB_PORT",
+    "LD_DB_USER",
+    "LD_MONOLITH_PATH",
+    "LD_SINGLEFILE_PATH",
+    "LD_SUPERUSER_PASSWORD",
+    "LD_USE_X_FORWARDED_HOST",
+    "OIDC_OP_AUTHORIZATION_ENDPOINT",
+    "OIDC_OP_JWKS_ENDPOINT",
+    "OIDC_OP_TOKEN_ENDPOINT",
+    "OIDC_OP_USER_ENDPOINT",
+    "OIDC_RP_CLIENT_SECRET",
+    "SQLITE_ICU_EXTENSION_PATH",
+    "TZ"
+  ],
+  "flags": {
+    "LD_CORS_ALLOWED_ORIGINS": {
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "",
+        "staging": "",
+        "production": ""
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "ld_cors_allowed_origins"
+    },
+    "LD_CSRF_TRUSTED_ORIGINS": {
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "",
+        "staging": "",
+        "production": ""
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "ld_csrf_trusted_origins"
+    },
+    "LD_DISABLE_ASSET_UPLOAD": {
+      "kind": "ops_switch",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_disable_asset_upload"
+    },
+    "LD_DISABLE_BACKGROUND_TASKS": {
+      "kind": "ops_switch",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_disable_background_tasks"
+    },
+    "LD_DISABLE_LOGIN_FORM": {
+      "kind": "ops_switch",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_disable_login_form"
+    },
+    "LD_DISABLE_URL_VALIDATION": {
+      "kind": "ops_switch",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_disable_url_validation"
+    },
+    "LD_ENABLE_AUTH_PROXY": {
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_enable_auth_proxy"
+    },
+    "LD_ENABLE_OIDC": {
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": true,
+        "staging": false,
+        "production": false
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_enable_oidc"
+    },
+    "LD_ENABLE_REFRESH_FAVICONS": {
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": true,
+        "staging": true,
+        "production": true
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_enable_refresh_favicons"
+    },
+    "LD_ENABLE_SNAPSHOTS": {
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_enable_snapshots"
+    },
+    "LD_MONOLITH_OPTIONS": {
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "-a -v -s",
+        "staging": "-a -v -s",
+        "production": "-a -v -s"
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "ld_monolith_options"
+    },
+    "LD_PREVIEW_MAX_SIZE": {
+      "kind": "config_value",
+      "value_type": "int",
+      "values": {
+        "development": 5242880,
+        "staging": 5242880,
+        "production": 5242880
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_preview_max_size"
+    },
+    "LD_SESSION_COOKIE_AGE": {
+      "kind": "config_value",
+      "value_type": "int",
+      "values": {
+        "development": 1209600,
+        "staging": 1209600,
+        "production": 1209600
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "ld_session_cookie_age"
+    },
+    "LD_SINGLEFILE_OPTIONS": {
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "",
+        "staging": "",
+        "production": ""
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "ld_singlefile_options"
+    },
+    "LD_SINGLEFILE_TIMEOUT_SEC": {
+      "kind": "config_value",
+      "value_type": "float",
+      "values": {
+        "development": 120.0,
+        "staging": 120.0,
+        "production": 120.0
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_singlefile_timeout_sec"
+    },
+    "LD_SNAPSHOT_PDF_MAX_SIZE": {
+      "kind": "config_value",
+      "value_type": "int",
+      "values": {
+        "development": 15728640,
+        "staging": 15728640,
+        "production": 15728640
+      },
+      "user_ids": null,
+      "rule_match": true,
+      "flagsmith_name": "ld_snapshot_pdf_max_size"
+    },
+    "LD_SUPERUSER_NAME": {
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "admin",
+        "staging": null,
+        "production": null
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "ld_superuser_name"
+    },
+    "OIDC_RP_CLIENT_ID": {
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "linkding",
+        "staging": null,
+        "production": null
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "oidc_rp_client_id"
+    },
+    "OIDC_RP_SCOPES": {
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "openid email profile",
+        "staging": "openid email profile",
+        "production": "openid email profile"
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "oidc_rp_scopes"
+    },
+    "OIDC_RP_SIGN_ALGO": {
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "RS256",
+        "staging": "RS256",
+        "production": "RS256"
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "oidc_rp_sign_algo"
+    },
+    "OIDC_USERNAME_CLAIM": {
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "email",
+        "staging": "email",
+        "production": "email"
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "oidc_username_claim"
+    },
+    "OIDC_USE_PKCE": {
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": true,
+        "staging": true,
+        "production": true
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "oidc_use_pkce"
+    },
+    "OIDC_VERIFY_SSL": {
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": true,
+        "staging": true,
+        "production": true
+      },
+      "user_ids": null,
+      "rule_match": false,
+      "flagsmith_name": "oidc_verify_ssl"
+    }
+  }
+}

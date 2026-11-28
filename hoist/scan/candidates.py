@@ -225,4 +225,5 @@ def scan_repo(repo: str | Path, llm: LLMClassifier | None = None) -> ScanOutput:
     scan = scan_python(repo)
     ev = read_env_values(repo)
     flags, excluded, notes = build_candidates(scan, ev, llm=llm)
+    notes = [*scan.skipped, *notes]
     return ScanOutput(flags, excluded, scan.files_scanned, ev.files, notes)

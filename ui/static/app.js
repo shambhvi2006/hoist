@@ -135,6 +135,7 @@ const PAGES = {
         <div class="stat"><div class="n">${p.excluded.length}</div><div class="l">left out (secrets, infra)</div></div></div>
       <div class="card"><table><tr><th></th><th>Flagsmith flag</th><th>Kind</th><th>development</th><th>staging</th><th>production</th><th>Where</th><th>Why</th></tr>${rows}</table></div>
       <div class="card"><h2>Left out on purpose</h2><ul>${exc || "<li>None</li>"}</ul><p class="muted small">Secret values never leave this machine: not to Flagsmith, not to the LLM.</p></div>
+      ${(m.notes || []).length ? `<div class="card"><h2>Found but not handled</h2><ul>${m.notes.map((n) => `<li class="small">${esc(n)}</li>`).join("")}</ul></div>` : ""}
       ${applied ? `<p class="badge good">Plan approved and applied</p> <button class="secondary" onclick="go('migrate')">See what changed →</button>` : `<div class="row"><button id="save-plan" class="secondary">Save edits</button><button id="approve-plan" class="primary approve">Approve plan &amp; migrate</button></div>
       <p class="muted small">Approving creates the flags, segments, remote config and tags in Flagsmith through the Flagsmith MCP server, then rewrites the code. Nothing is pushed yet.</p>`}`;
   },

@@ -183,6 +183,7 @@ class FileScan:
     imported: set[str] = field(default_factory=set)
     tree: Any = None
     source: bytes = b""
+    skipped: list[str] = field(default_factory=list)  # env reads Hoist cannot evaluate
 
 
 @dataclass
@@ -192,6 +193,7 @@ class ScanResult:
     usages: list[Hit]  # settings.X / constant uses
     memberships: list[Membership]
     files_scanned: int
+    skipped: list[str] = field(default_factory=list)
 
 
 # --------------------------------------------------------------------------- env mapping
@@ -227,6 +229,10 @@ def is_settings_file(rel: str) -> bool:
 # --------------------------------------------------------------------------- pass 1
 
 
+class NonLiteralDefault(Exception):
+    pass
+
+
 def _env_read_from(read: Node, fn: Node, name_node: Node, rel: str) -> EnvRead | None:
     fn_text = text(fn).replace(" ", "")
     env_name = literal(name_node)
@@ -243,7 +249,8 @@ def _env_read_from(read: Node, fn: Node, name_node: Node, rel: str) -> EnvRead |
                 d = d.child_by_field_name("value")
             default = literal(d)
             if default is _MISSING:
-                return None  # non-literal default; cannot compute values exactly
+                # non-literal default: values can't be computed exactly, so report it instead of guessing
+                raise NonLiteralDefault(env_name)
         else:
             default = None  # getenv("X") -> None when unset
     else:
@@ -334,7 +341,13 @@ def _scan_file(path: Path, rel: str) -> FileScan:
         if read.id in seen:
             continue
         seen.add(read.id)
-        r = _env_read_from(read, fn, name, rel)
+        try:
+            r = _env_read_from(read, fn, name, rel)
+        except NonLiteralDefault as e:
+            line, _ = _pos(read)
+            fs.skipped.append(f"{e.args[0]} ({rel}:{line}): default is not a literal, so Hoist can't "
+                              "compute its value; left for a human")
+            continue
         if r:
             fs.env_reads.append(r)
 
@@ -531,4 +544,5 @@ def scan_python(repo: str | Path) -> ScanResult:
         memberships.extend(m)
     # an identifier on its own definition line (NAME = ...) is not a usage
     usages = [u for u in usages if (u.file, u.line) not in def_lines or u.pattern != "constant"]
-    return ScanResult(env_reads, setting_defs, usages, memberships, len(files))
+    skipped = [s for f in files for s in f.skipped]
+    return ScanResult(env_reads, setting_defs, usages, memberships, len(files), skipped)

@@ -113,3 +113,14 @@ def test_borderline_goes_to_llm_and_is_constrained():
 
     d = classify("WIDGET", "bool", False, [], llm=lambda *a: ("ops_switch", 0.99, "x"))
     assert d.kind == FlagKind.OPS and d.confidence == 0.9  # capped below 1.0
+
+
+def test_non_literal_default_is_reported_not_dropped(tmp_path):
+    from hoist.scan.candidates import scan_repo
+
+    (tmp_path / "settings.py").write_text(
+        'import os\nDEFAULT = "x"\nPROVIDER = os.getenv("APP_PROVIDER", DEFAULT)\n'
+    )
+    out = scan_repo(tmp_path)
+    assert all(c.source_name != "APP_PROVIDER" for c in out.flags + out.excluded)
+    assert any(n.startswith("APP_PROVIDER (settings.py:3)") for n in out.notes)
