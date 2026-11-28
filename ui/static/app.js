@@ -328,6 +328,7 @@ const BIND = {
   S.health = await api("/api/health").catch(() => null);
   const u = new URL(location);
   S.planId = u.searchParams.get("run");
+  S.verdictKey = u.searchParams.get("vrun") ?? undefined; // link straight to one simulator run's verdict
   if (S.planId) { await loadBundle().catch((e) => toast(e.message, true)); S.replayUpTo = replay() ? 1 : 0; }
   await go(S.planId ? (u.searchParams.get("stage") || "plan") : "scan");
   setInterval(() => { if (S.planId && !replay()) api(`/api/timeline/${S.planId}`).then((t) => { if (S.b) { S.b.timeline = t; renderTimeline(); } }).catch(() => {}); }, 2500);

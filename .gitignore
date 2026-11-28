@@ -12,3 +12,4 @@ ui/dist/
 .DS_Store
 *.pdf
 !tests/fixtures/**/.env.*
+video/*.mp4
