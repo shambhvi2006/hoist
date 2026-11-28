@@ -9,6 +9,7 @@ Value per environment, in order:
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -16,10 +17,12 @@ from typing import Any
 from hoist.models import FlagCandidate, FlagKind, Occurrence
 from hoist.naming import to_flagsmith_name
 from hoist.redact import redact_text
-from hoist.scan.classify import LLMClassifier, classify
+from hoist.scan.classify import Decision, LLMClassifier, classify
 from hoist.scan.env_values import EnvValues, read_env_values
 from hoist.scan.python_scanner import EnvRead, Hit, Membership, ScanResult, SettingDef, scan_python
 from hoist.settings import ENVIRONMENTS
+
+LLM_WORKERS = 8
 
 CODE_DEFAULT = "code default"
 
@@ -138,6 +141,7 @@ def build_candidates(
     notes: list[str] = []
     used_names: dict[str, str] = {}
 
+    prepared = []
     for name, grp in sorted(_group(scan).items()):
         user_ids: list[str] | None = None
         inconsistent: list[str] = []
@@ -162,8 +166,22 @@ def build_candidates(
             for d in grp.defs
         ]
         occurrences += def_occ
+        prepared.append((name, grp, user_ids, values, sources, value_type, inconsistent, occurrences))
 
-        d = classify(name, value_type, bool(user_ids), [o.snippet for o in occurrences], llm=llm)
+    # Borderline names go to the LLM; run those calls side by side (each one can take tens of seconds).
+    def _decide(item: tuple) -> Decision:
+        name, _, user_ids, _, _, value_type, _, occurrences = item
+        return classify(name, value_type, bool(user_ids), [o.snippet for o in occurrences], llm=llm)
+
+    if llm is None:
+        decisions = [_decide(it) for it in prepared]
+    else:
+        with ThreadPoolExecutor(max_workers=LLM_WORKERS) as pool:
+            decisions = list(pool.map(_decide, prepared))
+
+    for (name, grp, user_ids, values, sources, value_type, inconsistent, occurrences), d in zip(
+        prepared, decisions, strict=True
+    ):
         reason = d.reason
         confidence = d.confidence
         if inconsistent:
