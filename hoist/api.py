@@ -251,9 +251,13 @@ def parity(plan_id: str, req: ParityRequest | None = None) -> dict[str, Any]:
     if req.run_tests and svc.run_tests:
         repo = _repo_path(plan_id)
         venv = svc.workspace / "venvs" / plan.repo.replace("/", "_")
-        if req.baseline:
-            report.tests_before = _baseline_tests(repo, plan.commit_sha, venv, rec)
-        report.tests_after = svc.run_tests(repo, venv, recorder=rec, label="tests_after")
+        try:
+            if req.baseline:
+                report.tests_before = _baseline_tests(repo, plan.commit_sha, venv, rec)
+            report.tests_after = svc.run_tests(repo, venv, recorder=rec, label="tests_after")
+        except RuntimeError as e:  # the repo's test environment could not be built
+            rec.record("info", "tests", {}, str(e)[-500:], ok=False)
+            raise HTTPException(502, f"could not run the repo's tests: {str(e)[-400:]}") from None
     write_report(report)
     return store.read_json(store.ART / plan_id / "parity.json")
 

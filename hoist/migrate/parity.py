@@ -163,17 +163,21 @@ class TestEnv:
         if not (self.venv / "bin" / "python").exists():
             self._run(["uv", "venv", str(self.venv), "--python", self.python_version(), "--seed"])
         pkgs = ["pytest"]
+        pp = self._pyproject()
+        pyproject = str(self.repo / "pyproject.toml")
         # test tools often live in a PEP 735 dependency group (e.g. pytest-django in `dev`)
-        groups = self._pyproject().get("dependency-groups", {})
         for name in ("test", "tests", "dev"):
-            pkgs += [d for d in groups.get(name, []) if isinstance(d, str)]
+            if name in pp.get("dependency-groups", {}):
+                pkgs += ["--group", f"{pyproject}:{name}"]
         if (self.repo / "requirements.txt").exists():
             pkgs += ["-r", str(self.repo / "requirements.txt")]
         for extra in ("requirements-dev.txt", "requirements_test.txt", "requirements/test.txt",
                       "requirements/dev.txt"):
             if (self.repo / extra).exists():
                 pkgs += ["-r", str(self.repo / extra)]
-        if (self.repo / "pyproject.toml").exists() or (self.repo / "setup.py").exists():
+        if pp.get("project") and "build-system" not in pp:
+            pkgs += ["-r", pyproject]  # an app, not a package: install its dependencies only
+        elif (self.repo / "pyproject.toml").exists() or (self.repo / "setup.py").exists():
             pkgs += ["-e", str(self.repo)]
         self._run(["uv", "pip", "install", "--python", self.python(), *pkgs])
 
