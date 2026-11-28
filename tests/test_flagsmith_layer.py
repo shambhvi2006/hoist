@@ -184,3 +184,29 @@ def test_real_mcp_server_rejects_bad_token():
             conn.call("list_organizations", {})
     finally:
         conn.close()
+
+
+def test_v2_versioned_environment_writes_published_versions(fs):
+    """New Flagsmith environments use v2 feature versioning; v1 state updates answer 400 there."""
+    b, caller, _ = fs
+    caller.responses["list_project_environments"] = [
+        {"id": 3, "name": "Production", "api_key": "envkey", "use_v2_feature_versioning": True}]
+    caller.responses["create_environment_feature_version"] = {"uuid": "v"}
+    b.set_env_state(FEATURE, ENV, True, 50)
+    b.set_env_state(FEATURE, ENV, False)
+    b.add_segment_override(FEATURE, ENV, 12, True)
+    b.set_variant_weights(FEATURE, ENV, {31: 50, 32: 50})
+    tools = [t for t, _ in caller.calls]
+    assert "update_environment_feature_state" not in tools and "create_segment_override" not in tools
+    item_schema = SCHEMAS["create_environment_feature_version"]["input_schema"]["properties"]
+    versions = [a for t, a in caller.calls if t == "create_environment_feature_version"]
+    assert len(versions) == 4 and all(v["publish_immediately"] for v in versions)
+    for v in versions:
+        for key in ("feature_states_to_update", "feature_states_to_create"):
+            for st in v.get(key, []):
+                props = item_schema[key]["items"]["properties"]
+                assert set(st) <= set(props), set(st) - set(props)
+                assert "feature_state_value" in st
+    assert versions[0]["feature_states_to_update"][0]["feature_state_value"] == typed_value(50)
+    assert versions[2]["feature_states_to_create"][0]["feature_segment"] == {"segment": 12}
+    assert len(versions[3]["feature_states_to_update"][0]["multivariate_feature_state_values"]) == 2

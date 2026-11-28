@@ -124,6 +124,7 @@ class McpFlagsmith:
         self.conn, self.admin, self.project_id = conn, admin, int(project_id)
         self.rec = recorder or null_recorder()
         self._envs: dict[str, Env] | None = None
+        self._v2: set[int] = set()
 
     def _call(self, tool: str, args: dict) -> Any:
         with self.rec.step("mcp", tool, args) as out:
@@ -145,7 +146,22 @@ class McpFlagsmith:
             envs = _results(self._call("list_project_environments", {"id": self.project_id}))
             self._envs = {e["name"].strip().lower(): Env(e["name"].strip().lower(), e["id"], e["api_key"])
                           for e in envs}
+            # New Flagsmith environments use v2 feature versioning: every change is a published version,
+            # and the v1 feature-state tools answer 400 there.
+            self._v2 = {e["id"] for e in envs if e.get("use_v2_feature_versioning")}
         return self._envs
+
+    def _is_v2(self, env: Env) -> bool:
+        self.environments()
+        return env.id in self._v2
+
+    def _publish_version(self, feature, env, *, update: list | None = None, create: list | None = None):
+        args: dict[str, Any] = {"environment_pk": env.id, "feature_pk": feature["id"], "publish_immediately": True}
+        if update:
+            args["feature_states_to_update"] = update
+        if create:
+            args["feature_states_to_create"] = create
+        return self._call("create_environment_feature_version", args)
 
     # ---- features
     def find_feature(self, name: str) -> dict | None:
@@ -171,6 +187,11 @@ class McpFlagsmith:
 
     def set_env_state(self, feature, env, enabled, value=None):
         st = self.feature_state(feature, env)
+        if self._is_v2(env):
+            current = value if value is not None else st.get("feature_state_value")
+            return self._publish_version(feature, env, update=[{
+                "feature_segment": None, "enabled": enabled, "feature_state_value": typed_value(current),
+            }])
         args: dict[str, Any] = {"environment_api_key": env.api_key, "id__path": st["id"],
                                 "feature": feature["id"], "enabled": enabled}
         if value is not None:
@@ -202,6 +223,11 @@ class McpFlagsmith:
         return self._all("list_feature_segments", {"environment": env.id, "feature": feature["id"]})
 
     def add_segment_override(self, feature, env, segment_id, enabled, value=None):
+        if self._is_v2(env):
+            return self._publish_version(feature, env, create=[{
+                "feature_segment": {"segment": segment_id}, "enabled": enabled,
+                "feature_state_value": typed_value(value),
+            }])
         return self._call("create_segment_override", {
             "environment_api_key": env.api_key, "feature_pk": feature["id"], "feature": feature["id"],
             "enabled": enabled, "feature_state_value": typed_value(value),
@@ -224,6 +250,13 @@ class McpFlagsmith:
         all_ids = {o["id"] for o in self.variants(feature)}
         if set(weights) != all_ids:
             raise FlagsmithError("weights must include every variant (even at 0)")
+        mv = [{"multivariate_feature_option": oid, "percentage_allocation": w} for oid, w in sorted(weights.items())]
+        if self._is_v2(env):
+            return self._publish_version(feature, env, update=[{
+                "feature_segment": None, "enabled": st.get("enabled", True),
+                "feature_state_value": typed_value(st.get("feature_state_value")),
+                "multivariate_feature_state_values": mv,
+            }])
         return self._call("update_environment_feature_state", {
             "environment_api_key": env.api_key, "id__path": st["id"], "feature": feature["id"],
             "enabled": st.get("enabled", True),
