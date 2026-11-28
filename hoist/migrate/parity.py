@@ -140,10 +140,33 @@ class TestEnv:
     def python(self) -> str:
         return str(self.venv / "bin" / "python")
 
+    def _pyproject(self) -> dict:
+        f = self.repo / "pyproject.toml"
+        if not f.exists():
+            return {}
+        import tomllib
+
+        try:
+            return tomllib.loads(f.read_text())
+        except tomllib.TOMLDecodeError:
+            return {}
+
+    def python_version(self) -> str:
+        """HOIST_TEST_PYTHON, else the lowest version the repo's requires-python allows, else 3.12."""
+        if os.environ.get("HOIST_TEST_PYTHON"):
+            return os.environ["HOIST_TEST_PYTHON"]
+        req = self._pyproject().get("project", {}).get("requires-python", "")
+        m = re.search(r">=?\s*(3\.\d+)", req)
+        return m.group(1) if m else "3.12"
+
     def ensure(self) -> None:
         if not (self.venv / "bin" / "python").exists():
-            self._run(["uv", "venv", str(self.venv), "--python", os.environ.get("HOIST_TEST_PYTHON", "3.12"), "--seed"])
+            self._run(["uv", "venv", str(self.venv), "--python", self.python_version(), "--seed"])
         pkgs = ["pytest"]
+        # test tools often live in a PEP 735 dependency group (e.g. pytest-django in `dev`)
+        groups = self._pyproject().get("dependency-groups", {})
+        for name in ("test", "tests", "dev"):
+            pkgs += [d for d in groups.get(name, []) if isinstance(d, str)]
         if (self.repo / "requirements.txt").exists():
             pkgs += ["-r", str(self.repo / "requirements.txt")]
         for extra in ("requirements-dev.txt", "requirements_test.txt", "requirements/test.txt",
