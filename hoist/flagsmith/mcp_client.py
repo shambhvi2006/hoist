@@ -272,11 +272,15 @@ class McpFlagsmith:
         return next((m for m in found if m.get("name") == name), None)
 
     def create_metric(self, env, name, event, direction, description=""):
-        return self._call("create_metric", {
-            "environment_api_key": env.api_key, "name": name, "description": description,
-            "aggregation": "occurrence", "direction": direction,
-            "definition": {"version": 1, "event": event},
-        })
+        body = {"name": name, "description": description, "aggregation": "occurrence",
+                "direction": direction, "definition": {"version": 1, "event": event}}
+        try:
+            return self._call("create_metric", {"environment_api_key": env.api_key, **body})
+        except FlagsmithError as e:
+            if "definition" not in str(e):
+                raise
+            # the MCP tool schema has no `definition` property, so it never reaches the API
+            return self.admin.create_metric(env.api_key, body)
 
     def create_experiment(self, env, feature, name, hypothesis, metrics, rollout):
         return self._call("create_experiment", {

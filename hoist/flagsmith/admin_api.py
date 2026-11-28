@@ -14,7 +14,7 @@ import httpx
 from hoist.flagsmith.backend import FlagsmithError
 from hoist.replay.recorder import Recorder, null_recorder
 
-FALLBACK_WRITES = {"create_tag", "start_experiment", "refresh_experiment_results"}
+FALLBACK_WRITES = {"create_tag", "start_experiment", "refresh_experiment_results", "create_metric"}
 
 
 class AdminApi:
@@ -82,3 +82,8 @@ class AdminApi:
     def refresh_experiment_results(self, env_key: str, experiment_id: int) -> Any:
         return self._req("refresh_experiment_results", "POST",
                          f"environments/{env_key}/experiments/{experiment_id}/results/refresh/")
+
+    def create_metric(self, env_key: str, body: dict) -> dict:
+        # MCP create_metric drops `definition` (not in its tool schema) but the API requires it
+        return self._req("create_metric", "POST", f"environments/{env_key}/experiment-metrics/",
+                         json=body)
