@@ -52,6 +52,15 @@ REFRESH_MIN_SECONDS = 300
 SIM_MAX_N = 20_000
 
 app = FastAPI(title="Hoist", version="0.1.0")
+
+
+@app.middleware("http")
+async def _no_cache_ui(request, call_next):
+    """The UI changes while Hoist is developed; never let a browser run a stale app.js."""
+    resp = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static/"):
+        resp.headers["Cache-Control"] = "no-store"
+    return resp
 _sim_progress: dict[str, dict[str, Any]] = {}
 
 
