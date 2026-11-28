@@ -14,7 +14,7 @@ SECRET_NAME_RE = re.compile(
     r"|^DATABASE_URL$|_URI$|_URL$",
     re.IGNORECASE,
 )
-INFRA_NAME_RE = re.compile(r"(^|_)(HOST|PORT|PATH|DIR|URL|URI|ENDPOINT|BUCKET|REGION)($|_)", re.IGNORECASE)
+INFRA_NAME_RE = re.compile(r"(^|_)(HOST|PORT|PATH|DIR|URL|URI|ENDPOINT|BUCKET|REGION|DB|DATABASE|DSN)($|_)", re.IGNORECASE)
 
 _VALUE_PATTERNS = [
     re.compile(r"\bser\.[A-Za-z0-9]{10,}"),  # Flagsmith server key

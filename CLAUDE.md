@@ -31,7 +31,7 @@ Python 3.11+ (uv), FastAPI, plain HTML+JS UI in `ui/`, tree-sitter-python, flags
 MCP Python SDK (stdio), httpx, scipy, pytest (`-m live` for network tests).
 
 ## Commands
-- `uv sync` — install
+- `uv sync --extra gemini` — install (the extra is needed when `HOIST_LLM_PROVIDER=gemini`; plain `uv sync` removes it)
 - `uv run pytest` — unit tests (live tests excluded by default)
 - `uv run uvicorn hoist.api:app --reload` — backend
 
@@ -48,4 +48,5 @@ MCP Python SDK (stdio), httpx, scipy, pytest (`-m live` for network tests).
 - CLI v2 has **no experiment commands**; per-env state is `flagsmith flag update`. CLI `FLAGSMITH_API_URL` is the bare host (no `/api/v1/`). Headless auth: `FLAGSMITH_API_KEY` in `prefix.secret` form.
 - SDK 6.7.0: default handler param is `default_flag_handler`; `get_experiment_flag` only records an exposure when the identity gets a **variant** → both arms are explicit variants (`control`, `treatment`).
 - Rewrites are done by **code** from tree-sitter nodes (exact). The LLM only gets what code skipped, under exact-once + parse + compile checks.
+- MCP server logs to stdout: start it with `LOG_LEVEL=ERROR` or stdio breaks. Gemini: `gemini-2.5-*` are closed to new users; Hoist tries 3.5-flash → 3.1-flash-lite → 3.8-flash, 45 s each.
 - Healthy scenario at N=4,000 reaches 95% win probability only ~50% of the time; the UI defaults healthy to N=12,000. The simulator uses local evaluation so variant lookups don't use up the free plan's request quota.

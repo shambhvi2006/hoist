@@ -43,3 +43,12 @@ def test_plain_prose_with_token_word_is_not_redacted():
     assert redact_text("single-use token, 10 min") == "single-use token, 10 min"
     assert "sk-x" not in redact_text('os.getenv("API_TOKEN", "abcdefghijk")')
     assert "abcdefghijk" not in redact_text('os.getenv("API_TOKEN", "abcdefghijk")')
+
+
+def test_database_settings_are_infra():
+    from hoist.redact import is_infra_name
+
+    for name in ("LD_DB_ENGINE", "LD_DB_USER", "LD_DB_DATABASE", "DB_NAME", "SENTRY_DSN", "settings.DATABASE_ENGINE"):
+        assert is_infra_name(name), name
+    for name in ("LD_ENABLE_SNAPSHOTS", "FEEDBACK_ENABLED", "DEBUG_TOOLBAR", "DBG_MODE"):
+        assert not is_infra_name(name), name

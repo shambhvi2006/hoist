@@ -16,6 +16,7 @@ from hoist.redact import is_infra_name, is_secret_name
 
 RELEASE_PREFIXES = ("ENABLE_", "FEATURE_", "FF_", "USE_", "SHOW_", "DISABLE_")
 RELEASE_SUFFIXES = ("_ENABLED", "_ENABLE", "_FEATURE", "_FLAG", "_BETA")
+TOGGLE_NAME_RE = re.compile(r"(^|_)(ENABLE|DISABLE|FEATURE|FF)_|_(ENABLED|DISABLED)$")
 OPS_WORDS = ("KILL", "MAINTENANCE", "DISABLE", "READ_ONLY", "READONLY", "PANIC", "CIRCUIT")
 CONFIG_HINTS = re.compile(
     r"(^|_)(MAX|MIN|LIMIT|LIMITS|TIMEOUT|THRESHOLD|RATE|SIZE|COUNT|TTL|PAGE|PER_PAGE|MB|KB|GB|"
@@ -61,18 +62,21 @@ def _bare(name: str) -> str:
 def classify_rules(name: str, value_type: str, is_user_list: bool) -> Decision | None:
     """A rule-based decision, or None if the name is borderline."""
     n = _bare(name)
-    if is_secret_name(n):
+    # A boolean read with a toggle-shaped name (LD_ENABLE_AUTH_PROXY, LD_DISABLE_URL_VALIDATION) only
+    # ever carries True/False, so a word like AUTH or URL in its name is not a secret or infra value.
+    toggle = value_type == "bool" and bool(TOGGLE_NAME_RE.search(n))
+    if is_secret_name(n) and not toggle:
         return Decision(None, True, 1.0, "Looks like a secret (rule 5); never sent to Flagsmith or an LLM.")
     if is_user_list:
         return Decision(FlagKind.USER_LIST, False, 1.0, "Literal id/email collection used in a membership test.")
     if n in FRAMEWORK_SETTINGS or n.startswith(FRAMEWORK_PREFIXES):
         return Decision(None, True, 1.0, "Framework/runtime setting, not a product flag.")
-    if is_infra_name(n):
+    if is_infra_name(n) and not toggle:
         return Decision(None, True, 1.0, "Infrastructure config (host, port, URL, path).")
     if value_type == "bool":
         if any(w in n for w in OPS_WORDS):
             return Decision(FlagKind.OPS, False, 1.0, "Boolean with a kill-switch/maintenance name.")
-        if n.startswith(RELEASE_PREFIXES):
+        if n.startswith(RELEASE_PREFIXES) or toggle:
             return Decision(FlagKind.RELEASE, False, 1.0, "Boolean with a feature-toggle prefix.")
         if n.endswith(RELEASE_SUFFIXES):
             return Decision(FlagKind.RELEASE, False, 1.0, "Boolean with a feature-toggle suffix.")

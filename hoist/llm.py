@@ -19,7 +19,9 @@ from hoist.redact import redact_text
 from hoist.replay.recorder import Recorder, null_recorder
 
 MODEL_ANTHROPIC = "claude-opus-5-5"
-MODEL_GEMINI = "gemini-2.5-flash"
+# Tried in order; the next one is used when a model is overloaded (503/429) or retired (404).
+MODELS_GEMINI = ("gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-3.8-flash")
+GEMINI_TIMEOUT_MS = 45_000
 
 
 class LLMError(RuntimeError):
@@ -82,26 +84,47 @@ class AnthropicProvider:
 class GeminiProvider:
     name = "gemini"
 
-    def __init__(self, api_key: str, model: str = MODEL_GEMINI) -> None:
+    def __init__(self, api_key: str, models: tuple[str, ...] = MODELS_GEMINI,
+                 timeout_ms: int = GEMINI_TIMEOUT_MS) -> None:
         from google import genai  # optional extra: uv sync --extra gemini
+        from google.genai import types
 
-        self.client = genai.Client(api_key=api_key)
-        self.model = model
+        self.client = genai.Client(api_key=api_key,
+                                   http_options=types.HttpOptions(timeout=timeout_ms))
+        self.models = models
+        self.model = models[0]
 
     def complete_json(self, system: str, user: str, schema: dict, effort: str) -> dict:
-        resp = self.client.models.generate_content(
-            model=self.model,
-            contents=user,
-            config={
-                "system_instruction": system,
-                "response_mime_type": "application/json",
-                "response_json_schema": schema,
-            },
-        )
-        try:
-            return json.loads(resp.text)
-        except (TypeError, json.JSONDecodeError) as e:
-            raise LLMError("model returned invalid JSON") from e
+        from google.genai import errors
+
+        last: Exception | None = None
+        for model in self.models:
+            try:
+                resp = self.client.models.generate_content(
+                    model=model,
+                    contents=user,
+                    config={
+                        "system_instruction": system,
+                        "response_mime_type": "application/json",
+                        "response_json_schema": schema,
+                    },
+                )
+            except errors.APIError as e:
+                if e.code in (404, 429, 500, 503, 504):
+                    last = e
+                    continue
+                raise
+            except Exception as e:  # timeouts surface as httpx errors
+                if "timed out" in str(e).lower() or "timeout" in type(e).__name__.lower():
+                    last = e
+                    continue
+                raise
+            self.model = model
+            try:
+                return json.loads(resp.text)
+            except (TypeError, json.JSONDecodeError) as e:
+                raise LLMError("model returned invalid JSON") from e
+        raise LLMError(f"every Gemini model failed; last error: {last}")
 
 
 class FakeProvider:

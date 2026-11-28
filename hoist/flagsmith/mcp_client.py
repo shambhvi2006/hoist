@@ -56,7 +56,8 @@ class McpConnection:
         if not token:
             raise FlagsmithError("FLAGSMITH_API_KEY is not set (MCP server needs FLAGSMITH_API_TOKEN)")
         self.command, self.args, self.timeout = command, args, timeout
-        env = {**os.environ, "TRANSPORT": "stdio", "FLAGSMITH_API_TOKEN": token}
+        # LOG_LEVEL=ERROR: the server logs to stdout, which would corrupt the stdio JSON-RPC stream
+        env = {**os.environ, "TRANSPORT": "stdio", "FLAGSMITH_API_TOKEN": token, "LOG_LEVEL": "ERROR"}
         if api_url and "api.flagsmith.com" not in api_url:
             env["FLAGSMITH_API_URL"] = api_url  # self-hosted (VERIFY variable name on first use)
         self._env = env

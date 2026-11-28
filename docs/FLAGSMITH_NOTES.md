@@ -73,3 +73,9 @@ Status: ☐ not checked · ✅ matches spec · ⚠️ differs (see note) · 🔑
 
 ## Experimentation on free plan 🔑
 - ☐ available? warehouse connected?
+
+## Verified 2026-11-28 with real keys (A0 PASS)
+- Org API key lists the org and project; CLI v2.0.0 `environment list` works; MCP server lists 54 tools; SDK fetches flags in all 3 environments.
+- The free plan shows **Experiments**, **Metrics** and the **Warehouse** tab in the dashboard.
+- The MCP server logs to **stdout** at INFO, which corrupts the stdio JSON-RPC stream (the client logs parse errors for each line). Hoist starts it with `LOG_LEVEL=ERROR` (setting in `flagsmith_mcp/config.py`, no prefix, same as `TRANSPORT`).
+- `edge.api.flagsmith.com/api/v1/environment-document/` with `X-Environment-Key: ser.…` returns the environment document (used to check each server key).

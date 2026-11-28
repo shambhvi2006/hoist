@@ -85,6 +85,12 @@ def test_parse_dotenv():
         ("REDIS_HOST", "str", None, True),
         ("DEBUG", "bool", None, True),
         ("USE_TZ", "bool", None, True),
+        ("LD_ENABLE_AUTH_PROXY", "bool", FlagKind.RELEASE, False),
+        ("LD_DISABLE_URL_VALIDATION", "bool", FlagKind.OPS, False),
+        ("LD_AUTH_PROXY_USERNAME_HEADER", "str", None, True),
+        ("API_TOKEN_ENABLED", "str", None, True),
+        ("LD_DB_ENGINE", "str", None, True),
+        ("LD_USE_X_FORWARDED_HOST", "bool", None, True),
     ],
 )
 def test_classify_rules(name, vt, kind, excluded):
