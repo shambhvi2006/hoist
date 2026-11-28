@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import random
 import re
+import shlex
 import subprocess
 import time
 from dataclasses import dataclass, field
@@ -194,9 +195,17 @@ def run_tests(repo: str | Path, venv_dir: str | Path, command: list[str] | None 
     rec = recorder or null_recorder()
     te = TestEnv(repo, Path(venv_dir).resolve())
     te.ensure()
-    cmd = command or [te.python(), "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+    from hoist.settings import get_settings
+
+    s = get_settings()
+    cmd = command or [te.python(), "-m", "pytest", "-q", "-p", "no:cacheprovider", *shlex.split(s.hoist_test_args)]
     env = {k: v for k, v in os.environ.items() if not k.startswith(("FLAGSMITH_", "HOIST_"))}
     env["PYTHONDONTWRITEBYTECODE"] = "1"
+    if s.hoist_test_setup:
+        sp = subprocess.run(s.hoist_test_setup, shell=True, cwd=repo, capture_output=True, text=True,
+                            timeout=600, env=env)
+        rec.record("info", f"{label}_setup", {"command": s.hoist_test_setup},
+                   (sp.stdout + sp.stderr)[-300:], ok=sp.returncode == 0)
     t0 = time.perf_counter()
     p = subprocess.run(cmd, cwd=repo, capture_output=True, text=True, timeout=1800, env=env)
     dur = time.perf_counter() - t0

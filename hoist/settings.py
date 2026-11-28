@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     hoist_demo_repo_local: str = "./workspace/demo"
 
     hoist_mode: Literal["live", "replay"] = "live"
+    # How the demo repo's own CI prepares and runs its tests (both recorded in the run log)
+    hoist_test_setup: str = ""  # shell command run in the repo first, e.g. "mkdir -p data"
+    hoist_test_args: str = ""  # extra pytest arguments, e.g. "-n auto"
 
     def env_key(self, env: str) -> str:
         if env not in ENVIRONMENTS:
