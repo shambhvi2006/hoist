@@ -80,3 +80,8 @@ Status: ☐ not checked · ✅ matches spec · ⚠️ differs (see note) · 🔑
 - The MCP server logs to **stdout** at INFO, which corrupts the stdio JSON-RPC stream (the client logs parse errors for each line). Hoist starts it with `LOG_LEVEL=ERROR` (setting in `flagsmith_mcp/config.py`, no prefix, same as `TRANSPORT`).
 - `edge.api.flagsmith.com/api/v1/environment-document/` with `X-Environment-Key: ser.…` returns the environment document (used to check each server key).
 - **New environments use v2 feature versioning.** `update_environment_feature_state` and `create_segment_override` answer 400 ("This environment uses v2 feature versioning"). Hoist checks `use_v2_feature_versioning` from `list_project_environments` and then writes every value, segment override and variant weight as one `create_environment_feature_version` call with `feature_states_to_update` / `feature_states_to_create` and `publish_immediately: true` (all MCP).
+
+## Verified 2026-11-29 (first live experiment)
+- Variant key `control` is **reserved**: `create_feature_multivariate_option` → 400 `"control" is a reserved variant key`. Hoist stores the control arm as key `baseline` (`hoist/experiment/arms.py`); the arm is still called control everywhere else.
+- `create_metric` via MCP → 400 `definition: This field is required` (the tool drops it). Admin API `POST environments/{env_key}/experiment-metrics/` with `{"definition": {"version": 1, "event": "<name>"}, "aggregation": "occurrence", "direction": "up"|"down"}` works (metrics 1826 conversion, 1827 error). Logged in MCP_FALLBACKS.md.
+

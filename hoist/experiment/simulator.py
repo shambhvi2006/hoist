@@ -28,6 +28,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
+from hoist.experiment.arms import arm_of
+
 SIMULATED = "SIMULATED"
 
 
@@ -117,7 +119,8 @@ def simulate(client: SimClient, flag: str, scenario: str, n: int, run: str, out_
         rnd = random.Random(f"{seed}:{i}")  # per-user RNG: same outcome regardless of thread order
         ident = f"sim-{run}-{i}"
         traits = {"device": "mobile" if rnd.random() < 0.6 else "desktop", "simulated": True}
-        assigned = client.variant(flag, ident, traits)
+        raw = client.variant(flag, ident, traits)
+        assigned = arm_of(raw) or raw
         rec = {"identity": ident, "device": traits["device"], "variant": assigned, "exposed": False,
                "events": [], "simulated": True, "scenario": scenario, "ts": time.time()}
         if assigned not in sc.conv:
@@ -127,7 +130,7 @@ def simulate(client: SimClient, flag: str, scenario: str, n: int, run: str, out_
             return rec
         got = client.expose(flag, ident, traits)
         rec["exposed"] = True
-        rec["variant"] = got or assigned
+        rec["variant"] = arm_of(got) or assigned
         arm = rec["variant"]
         if rnd.random() < sc.conv.get(arm, 0):
             client.track("conversion", ident)

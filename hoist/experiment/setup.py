@@ -14,11 +14,11 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from hoist.experiment.arms import ARMS, FLAGSMITH_KEY
 from hoist.flagsmith.backend import FlagsmithBackend, FlagsmithError
 from hoist.models import FlagKind, MigrationPlan
 
 EXPERIMENTS_DIR = Path("artifacts/experiments")
-ARMS = ("control", "treatment")
 PLANNED_ALLOCATION = {"control": 50.0, "treatment": 50.0}
 PRIMARY_EVENT, GUARDRAIL_EVENT = "conversion", "error"
 
@@ -75,9 +75,10 @@ def setup_experiment(plan: MigrationPlan, flag: str, hypothesis: str, fs: Flagsm
 
     existing = {o.get("key"): o for o in fs.variants(feature)}
     for arm in ARMS:
-        if arm not in existing:
-            existing[arm] = fs.add_variant(feature, arm, arm)
-    variant_ids = {arm: existing[arm]["id"] for arm in ARMS}
+        key = FLAGSMITH_KEY[arm]
+        if key not in existing:
+            existing[key] = fs.add_variant(feature, arm, key)
+    variant_ids = {arm: existing[FLAGSMITH_KEY[arm]]["id"] for arm in ARMS}
     # every variant starts at 0 until the experiment allocates them
     fs.set_variant_weights(feature, env, {variant_ids[a]: 0 for a in ARMS})
     fs.set_env_state(feature, env, True)

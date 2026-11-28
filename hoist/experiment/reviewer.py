@@ -18,6 +18,7 @@ from typing import Any
 import numpy as np
 from scipy import stats
 
+from hoist.experiment.arms import ARMS, arm_of
 from hoist.models import CheckResult, Verdict
 
 MIN_EXPOSED_PER_VARIANT = 1_000
@@ -26,7 +27,6 @@ GUARDRAIL_MAX_DIFF_PP = 1.0
 GUARDRAIL_P_THRESHOLD = 0.01
 WIN_PROBABILITY = 0.95
 SEGMENT_CI = 0.95
-ARMS = ("control", "treatment")
 _PROB_KEYS = ("probability_to_be_best", "probability_of_being_best", "win_probability",
               "chance_to_win", "chance_to_beat_control", "probability_to_beat_control")
 
@@ -78,8 +78,8 @@ def _arm_of(d: dict) -> str | None:
         v = d.get(k)
         if isinstance(v, dict):
             v = v.get("key") or v.get("name") or v.get("value")
-        if isinstance(v, str) and v.lower() in ARMS:
-            return v.lower()
+        if arm_of(v):
+            return arm_of(v)
     return None
 
 
