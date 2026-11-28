@@ -1,7 +1,52 @@
 {
+  "A0": {
+    "status": "PASS",
+    "detail": "1 projects, CLI ok (flagsmith version v2.0.0), 54 MCP tools, SDK ok in 3 envs",
+    "seconds": 4.5
+  },
   "A1": {
     "status": "PASS",
     "detail": "23 flags match the hand-made list; 0 secrets",
     "seconds": 0.1
+  },
+  "A2": {
+    "status": "PASS",
+    "detail": "plan-89b90182e4: 12 flags, 0 segments, 0 tags; 157 MCP calls (re-run idempotency: see tests/test_migrate.py)",
+    "seconds": 0.0
+  },
+  "A3": {
+    "status": "PASS",
+    "detail": "parity 36/36; tests 1377 passed (3 failed before and after: pre-existing in the repo)",
+    "seconds": 0.0
+  },
+  "A4": {
+    "status": "PASS",
+    "detail": "https://github.com/shambhvi2006/linkding/pull/1 (branch hoist/migrate-2026-11-28)",
+    "seconds": 0.0
+  },
+  "A5": {
+    "status": "SKIP",
+    "detail": "manual: flip a flag in Flagsmith, record it, and describe it in docs/A5_FLAG_FLIP.md",
+    "seconds": 0.0
+  },
+  "A6": {
+    "status": "PASS",
+    "detail": "healthy run h58969b (n=12000) -> ship treatment",
+    "seconds": 0.0
+  },
+  "A7": {
+    "status": "PASS",
+    "detail": "broken run b79e928 -> dont_trust; failed: ['error_guardrail', 'traffic_split']",
+    "seconds": 0.0
+  },
+  "A8": {
+    "status": "SKIP",
+    "detail": "no shipped + cleaned-up experiment yet",
+    "seconds": 0.0
+  },
+  "A9": {
+    "status": "PASS",
+    "detail": "replay of plan-89b90182e4 serves 253 timeline events with no keys; writes refused",
+    "seconds": 0.6
   }
 }

@@ -1,0 +1,24 @@
+{
+  "features_created": 11,
+  "features_existing": 1,
+  "states_set": 36,
+  "segments_created": 0,
+  "overrides_created": 0,
+  "tags_created": 0,
+  "skipped": [],
+  "seconds": 95.81,
+  "feature_ids": {
+    "ld_disable_asset_upload": 307977,
+    "ld_disable_background_tasks": 307978,
+    "ld_disable_login_form": 307979,
+    "ld_disable_url_validation": 307980,
+    "ld_enable_auth_proxy": 307981,
+    "ld_enable_oidc": 307982,
+    "ld_enable_refresh_favicons": 307983,
+    "ld_enable_snapshots": 307984,
+    "ld_preview_max_size": 307985,
+    "ld_session_cookie_age": 307986,
+    "ld_singlefile_timeout_sec": 307987,
+    "ld_snapshot_pdf_max_size": 307988
+  }
+}

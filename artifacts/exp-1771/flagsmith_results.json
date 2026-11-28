@@ -1,0 +1,71 @@
+{
+  "results": {
+    "as_of": "2026-11-28T19:12:08.131943Z",
+    "last_error_at": null,
+    "refresh_requested_at": "2026-11-28T19:12:07.990891Z",
+    "payload": {
+      "metrics": [
+        {
+          "variants": {
+            "baseline": {
+              "n": 1,
+              "sum": 0.0,
+              "sum_squares": 0.0
+            },
+            "treatment": {
+              "n": 1,
+              "sum": 0.0,
+              "sum_squares": 0.0
+            }
+          },
+          "inference": {
+            "baseline": null,
+            "treatment": null
+          },
+          "metric_id": 1826,
+          "conversions_timeseries": {
+            "points": [],
+            "granularity": "hour"
+          }
+        },
+        {
+          "variants": {
+            "baseline": {
+              "n": 1,
+              "sum": 0.0,
+              "sum_squares": 0.0
+            },
+            "treatment": {
+              "n": 1,
+              "sum": 0.0,
+              "sum_squares": 0.0
+            }
+          },
+          "inference": {
+            "baseline": null,
+            "treatment": null
+          },
+          "metric_id": 1827,
+          "conversions_timeseries": {
+            "points": [],
+            "granularity": "hour"
+          }
+        }
+      ],
+      "srm_p_value": null,
+      "exposures_timeseries": {
+        "points": [
+          {
+            "bucket": "2026-11-28T19:00:00+00:00",
+            "new_identities": {
+              "baseline": 1,
+              "treatment": 1
+            }
+          }
+        ],
+        "granularity": "hour"
+      }
+    },
+    "is_final": false
+  }
+}

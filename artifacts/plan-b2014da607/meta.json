@@ -1,0 +1,26 @@
+{
+  "repo_path": "/Users/shambhvisharma/Desktop/hacks/flagsmith/workspace/demo",
+  "repo": "shambhvi2006/linkding",
+  "scan": {
+    "flags": 17,
+    "excluded": 30,
+    "files": 13,
+    "occurrences": 44,
+    "by_kind": {
+      "ops_switch": 4,
+      "release_toggle": 5,
+      "config_value": 8
+    },
+    "needs_check": 6,
+    "files_scanned": 92,
+    "env_files": [
+      ".env.sample",
+      "docker-compose.yml",
+      "scripts/test-environments/authelia-oidc/compose.yml",
+      "scripts/test-environments/postgres/compose.yml"
+    ],
+    "llm": "gemini",
+    "notes": [],
+    "seconds": 145.38
+  }
+}

@@ -1,0 +1,1624 @@
+{
+  "id": "plan-b2014da607",
+  "repo": "shambhvi2006/linkding",
+  "commit_sha": "27b7303baf41bb28babc610ac8eaa486e1ddfab5",
+  "flags": [
+    {
+      "source_name": "LD_DISABLE_ASSET_UPLOAD",
+      "flagsmith_name": "ld_disable_asset_upload",
+      "kind": "ops_switch",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/api/routes.py",
+          "line": 138,
+          "col": 12,
+          "snippet": "settings.LD_DISABLE_ASSET_UPLOAD",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/api/routes.py",
+          "line": 209,
+          "col": 12,
+          "snippet": "settings.LD_DISABLE_ASSET_UPLOAD",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 331,
+          "col": 27,
+          "snippet": "os.getenv(\"LD_DISABLE_ASSET_UPLOAD\", False) in (\n    True,\n    \"True\",\n    \"true\",\n    \"1\",\n)",
+          "pattern": "os.getenvin"
+        },
+        {
+          "file": "bookmarks/views/bookmarks.py",
+          "line": 288,
+          "col": 8,
+          "snippet": "settings.LD_DISABLE_ASSET_UPLOAD",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/contexts.py",
+          "line": 591,
+          "col": 36,
+          "snippet": "settings.LD_DISABLE_ASSET_UPLOAD",
+          "pattern": "settings.attr"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Boolean with a kill-switch/maintenance name.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_DISABLE_BACKGROUND_TASKS",
+      "flagsmith_name": "ld_disable_background_tasks",
+      "kind": "ops_switch",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "value_sources": {
+        "development": ".env.sample",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/services/tasks.py",
+          "line": 44,
+          "col": 36,
+          "snippet": "settings.LD_DISABLE_BACKGROUND_TASKS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/services/tasks.py",
+          "line": 110,
+          "col": 36,
+          "snippet": "settings.LD_DISABLE_BACKGROUND_TASKS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/services/tasks.py",
+          "line": 117,
+          "col": 52,
+          "snippet": "settings.LD_DISABLE_BACKGROUND_TASKS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/services/tasks.py",
+          "line": 222,
+          "col": 12,
+          "snippet": "settings.LD_DISABLE_BACKGROUND_TASKS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/services/tasks.py",
+          "line": 247,
+          "col": 49,
+          "snippet": "settings.LD_DISABLE_BACKGROUND_TASKS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 170,
+          "col": 31,
+          "snippet": "os.getenv(\"LD_DISABLE_BACKGROUND_TASKS\", False) in (\n    True,\n    \"True\",\n    \"true\",\n    \"1\",\n)",
+          "pattern": "os.getenvin"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Boolean with a kill-switch/maintenance name.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_DISABLE_LOGIN_FORM",
+      "flagsmith_name": "ld_disable_login_form",
+      "kind": "ops_switch",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "value_sources": {
+        "development": ".env.sample",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 202,
+          "col": 25,
+          "snippet": "os.getenv(\"LD_DISABLE_LOGIN_FORM\", False) in (\n    True,\n    \"True\",\n    \"true\",\n    \"1\",\n)",
+          "pattern": "os.getenvin"
+        },
+        {
+          "file": "bookmarks/views/auth.py",
+          "line": 22,
+          "col": 36,
+          "snippet": "settings.LD_DISABLE_LOGIN_FORM",
+          "pattern": "settings.attr"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Boolean with a kill-switch/maintenance name.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_DISABLE_URL_VALIDATION",
+      "flagsmith_name": "ld_disable_url_validation",
+      "kind": "ops_switch",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "value_sources": {
+        "development": ".env.sample",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 156,
+          "col": 29,
+          "snippet": "os.getenv(\"LD_DISABLE_URL_VALIDATION\", False) in (\n    True,\n    \"True\",\n    \"true\",\n    \"1\",\n)",
+          "pattern": "os.getenvin"
+        },
+        {
+          "file": "bookmarks/validators.py",
+          "line": 12,
+          "col": 12,
+          "snippet": "settings.LD_DISABLE_URL_VALIDATION",
+          "pattern": "settings.attr"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Boolean with a kill-switch/maintenance name.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_ENABLE_AUTH_PROXY",
+      "flagsmith_name": "ld_enable_auth_proxy",
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "value_sources": {
+        "development": ".env.sample",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 231,
+          "col": 24,
+          "snippet": "os.getenv(\"LD_ENABLE_AUTH_PROXY\", False) in (\n    True,\n    \"True\",\n    \"true\",\n    \"1\",\n)",
+          "pattern": "os.getenvin"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 242,
+          "col": 4,
+          "snippet": "LD_ENABLE_AUTH_PROXY",
+          "pattern": "constant"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Boolean with a feature-toggle prefix.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_ENABLE_OIDC",
+      "flagsmith_name": "ld_enable_oidc",
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": true,
+        "staging": false,
+        "production": false
+      },
+      "value_sources": {
+        "development": "scripts/test-environments/authelia-oidc/compose.yml",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 210,
+          "col": 18,
+          "snippet": "os.getenv(\"LD_ENABLE_OIDC\", False) in (True, \"True\", \"true\", \"1\")",
+          "pattern": "os.getenvin"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 214,
+          "col": 4,
+          "snippet": "LD_ENABLE_OIDC",
+          "pattern": "constant"
+        },
+        {
+          "file": "bookmarks/urls.py",
+          "line": 153,
+          "col": 4,
+          "snippet": "settings.LD_ENABLE_OIDC",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/auth.py",
+          "line": 21,
+          "col": 34,
+          "snippet": "settings.LD_ENABLE_OIDC",
+          "pattern": "settings.attr"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Boolean with a feature-toggle prefix.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_ENABLE_REFRESH_FAVICONS",
+      "flagsmith_name": "ld_enable_refresh_favicons",
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": true,
+        "staging": true,
+        "production": true
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/services/tasks.py",
+          "line": 162,
+          "col": 44,
+          "snippet": "settings.LD_ENABLE_REFRESH_FAVICONS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 303,
+          "col": 30,
+          "snippet": "os.getenv(\"LD_ENABLE_REFRESH_FAVICONS\", True) in (\n    True,\n    \"True\",\n    \"true\",\n    \"1\",\n)",
+          "pattern": "os.getenvin"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Boolean with a feature-toggle prefix.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_ENABLE_SNAPSHOTS",
+      "flagsmith_name": "ld_enable_snapshots",
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": false,
+        "staging": false,
+        "production": false
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/services/tasks.py",
+          "line": 247,
+          "col": 12,
+          "snippet": "settings.LD_ENABLE_SNAPSHOTS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 325,
+          "col": 23,
+          "snippet": "os.getenv(\"LD_ENABLE_SNAPSHOTS\", False) in (\n    True,\n    \"True\",\n    \"true\",\n    \"1\",\n)",
+          "pattern": "os.getenvin"
+        },
+        {
+          "file": "bookmarks/views/contexts.py",
+          "line": 241,
+          "col": 41,
+          "snippet": "settings.LD_ENABLE_SNAPSHOTS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/contexts.py",
+          "line": 590,
+          "col": 34,
+          "snippet": "settings.LD_ENABLE_SNAPSHOTS",
+          "pattern": "settings.attr"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Boolean with a feature-toggle prefix.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_MONOLITH_OPTIONS",
+      "flagsmith_name": "ld_monolith_options",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "-a -v -s",
+        "staging": "-a -v -s",
+        "production": "-a -v -s"
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/services/monolith.py",
+          "line": 18,
+          "col": 24,
+          "snippet": "settings.LD_MONOLITH_OPTIONS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 357,
+          "col": 23,
+          "snippet": "os.getenv(\"LD_MONOLITH_OPTIONS\", \"-a -v -s\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 0.85,
+      "reason": "LLM: This is an environment variable providing command-line options for a monolith, which constitutes tuneable configuration rather than a feature toggle.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_PREVIEW_MAX_SIZE",
+      "flagsmith_name": "ld_preview_max_size",
+      "kind": "config_value",
+      "value_type": "int",
+      "values": {
+        "development": 5242880,
+        "staging": 5242880,
+        "production": 5242880
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/services/preview_image_loader.py",
+          "line": 55,
+          "col": 29,
+          "snippet": "settings.LD_PREVIEW_MAX_SIZE",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 312,
+          "col": 27,
+          "snippet": "int(os.getenv(\"LD_PREVIEW_MAX_SIZE\", 5242880))",
+          "pattern": "int(os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "int value used as a limit, threshold or text.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_SESSION_COOKIE_AGE",
+      "flagsmith_name": "ld_session_cookie_age",
+      "kind": "config_value",
+      "value_type": "int",
+      "values": {
+        "development": 1209600,
+        "staging": 1209600,
+        "production": 1209600
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 199,
+          "col": 26,
+          "snippet": "int(os.getenv(\"LD_SESSION_COOKIE_AGE\", 1209600))",
+          "pattern": "int(os.getenv"
+        }
+      ],
+      "confidence": 0.9,
+      "reason": "LLM: This sets an integer duration for session cookies, which is a tunable system parameter rather than a toggle.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_SINGLEFILE_OPTIONS",
+      "flagsmith_name": "ld_singlefile_options",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "",
+        "staging": "",
+        "production": ""
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/services/singlefile.py",
+          "line": 22,
+          "col": 34,
+          "snippet": "settings.LD_SINGLEFILE_OPTIONS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 349,
+          "col": 25,
+          "snippet": "os.getenv(\"LD_SINGLEFILE_OPTIONS\", \"\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 0.85,
+      "reason": "LLM: This is an environment variable string representing configuration settings for a specific utility, which is likely tuned or adjusted rather than toggled as a feature.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_SINGLEFILE_TIMEOUT_SEC",
+      "flagsmith_name": "ld_singlefile_timeout_sec",
+      "kind": "config_value",
+      "value_type": "float",
+      "values": {
+        "development": 120.0,
+        "staging": 120.0,
+        "production": 120.0
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/services/singlefile.py",
+          "line": 28,
+          "col": 30,
+          "snippet": "settings.LD_SINGLEFILE_TIMEOUT_SEC",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 350,
+          "col": 35,
+          "snippet": "float(os.getenv(\"LD_SINGLEFILE_TIMEOUT_SEC\", 120))",
+          "pattern": "float(os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "float value used as a limit, threshold or text.",
+      "excluded": false
+    },
+    {
+      "source_name": "LD_SNAPSHOT_PDF_MAX_SIZE",
+      "flagsmith_name": "ld_snapshot_pdf_max_size",
+      "kind": "config_value",
+      "value_type": "int",
+      "values": {
+        "development": 15728640,
+        "staging": 15728640,
+        "production": 15728640
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/services/assets.py",
+          "line": 94,
+          "col": 16,
+          "snippet": "settings.LD_SNAPSHOT_PDF_MAX_SIZE",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 351,
+          "col": 32,
+          "snippet": "int(os.getenv(\"LD_SNAPSHOT_PDF_MAX_SIZE\", 15728640))",
+          "pattern": "int(os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "int value used as a limit, threshold or text.",
+      "excluded": false
+    },
+    {
+      "source_name": "OIDC_RP_SCOPES",
+      "flagsmith_name": "oidc_rp_scopes",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "openid email profile",
+        "staging": "openid email profile",
+        "production": "openid email profile"
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 225,
+          "col": 22,
+          "snippet": "os.getenv(\"OIDC_RP_SCOPES\", \"openid email profile\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 0.85,
+      "reason": "LLM: This is a configuration parameter for OIDC authentication scopes that may need adjustment to include or exclude claims without changing code.",
+      "excluded": false
+    },
+    {
+      "source_name": "OIDC_USERNAME_CLAIM",
+      "flagsmith_name": "oidc_username_claim",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {
+        "development": "email",
+        "staging": "email",
+        "production": "email"
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 228,
+          "col": 27,
+          "snippet": "os.getenv(\"OIDC_USERNAME_CLAIM\", \"email\")",
+          "pattern": "os.getenv"
+        },
+        {
+          "file": "bookmarks/utils.py",
+          "line": 163,
+          "col": 8,
+          "snippet": "settings.OIDC_USERNAME_CLAIM",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/utils.py",
+          "line": 163,
+          "col": 58,
+          "snippet": "settings.OIDC_USERNAME_CLAIM",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/utils.py",
+          "line": 164,
+          "col": 27,
+          "snippet": "settings.OIDC_USERNAME_CLAIM",
+          "pattern": "settings.attr"
+        }
+      ],
+      "confidence": 0.5,
+      "reason": "No rule matched; LLM failed (LLMError).",
+      "excluded": false
+    },
+    {
+      "source_name": "OIDC_VERIFY_SSL",
+      "flagsmith_name": "oidc_verify_ssl",
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {
+        "development": true,
+        "staging": true,
+        "production": true
+      },
+      "value_sources": {
+        "development": "code default",
+        "staging": "code default",
+        "production": "code default"
+      },
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 227,
+          "col": 23,
+          "snippet": "os.getenv(\"OIDC_VERIFY_SSL\", True) in (True, \"True\", \"true\", \"1\")",
+          "pattern": "os.getenvin"
+        }
+      ],
+      "confidence": 0.5,
+      "reason": "No rule matched; LLM failed (LLMError).",
+      "excluded": false
+    }
+  ],
+  "excluded": [
+    {
+      "source_name": "DEBUG",
+      "flagsmith_name": "debug",
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/urls.py",
+          "line": 121,
+          "col": 4,
+          "snippet": "settings.DEBUG",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 28,
+          "col": 1,
+          "snippet": "DEBUG = False",
+          "pattern": "settings literal"
+        },
+        {
+          "file": "bookmarks/settings/dev.py",
+          "line": 12,
+          "col": 1,
+          "snippet": "DEBUG = True",
+          "pattern": "settings literal"
+        },
+        {
+          "file": "bookmarks/settings/prod.py",
+          "line": 15,
+          "col": 1,
+          "snippet": "DEBUG = False",
+          "pattern": "settings literal"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Framework/runtime setting, not a product flag.",
+      "excluded": true
+    },
+    {
+      "source_name": "HOST_NAME",
+      "flagsmith_name": "host_name",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/prod.py",
+          "line": 26,
+          "col": 13,
+          "snippet": "os.environ.get(\"HOST_NAME\")",
+          "pattern": "os.environ.get"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_ALLOWED_INTERNAL_HOSTS",
+      "flagsmith_name": "ld_allowed_internal_hosts",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 167,
+          "col": 29,
+          "snippet": "os.getenv(\"LD_ALLOWED_INTERNAL_HOSTS\", \"\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 0.9,
+      "reason": "LLM: not a flag. This is an infrastructure-level configuration for environment-specific allowed hostnames, not a functional feature toggle.",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_AUTH_PROXY_LOGOUT_URL",
+      "flagsmith_name": "ld_auth_proxy_logout_url",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 240,
+          "col": 28,
+          "snippet": "os.getenv(\"LD_AUTH_PROXY_LOGOUT_URL\", None)",
+          "pattern": "os.getenv"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 249,
+          "col": 8,
+          "snippet": "LD_AUTH_PROXY_LOGOUT_URL",
+          "pattern": "constant"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 250,
+          "col": 31,
+          "snippet": "LD_AUTH_PROXY_LOGOUT_URL",
+          "pattern": "constant"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Looks like a secret (rule 5); never sent to Flagsmith or an LLM.",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_AUTH_PROXY_USERNAME_HEADER",
+      "flagsmith_name": "ld_auth_proxy_username_header",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/middlewares.py",
+          "line": 16,
+          "col": 14,
+          "snippet": "settings.LD_AUTH_PROXY_USERNAME_HEADER",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 237,
+          "col": 33,
+          "snippet": "os.getenv(\n    \"LD_AUTH_PROXY_USERNAME_HEADER\", \"[REDACTED]\"\n)",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Looks like a secret (rule 5); never sent to Flagsmith or an LLM.",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_CONTEXT_PATH",
+      "flagsmith_name": "ld_context_path",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/admin.py",
+          "line": 94,
+          "col": 24,
+          "snippet": "os.getenv(\"LD_CONTEXT_PATH\", \"\")",
+          "pattern": "os.getenv"
+        },
+        {
+          "file": "bookmarks/middlewares.py",
+          "line": 65,
+          "col": 31,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 111,
+          "col": 19,
+          "snippet": "os.getenv(\"LD_CONTEXT_PATH\", \"\")",
+          "pattern": "os.getenv"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 113,
+          "col": 19,
+          "snippet": "LD_CONTEXT_PATH",
+          "pattern": "constant"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 114,
+          "col": 28,
+          "snippet": "LD_CONTEXT_PATH",
+          "pattern": "constant"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 115,
+          "col": 29,
+          "snippet": "LD_CONTEXT_PATH",
+          "pattern": "constant"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 117,
+          "col": 26,
+          "snippet": "LD_CONTEXT_PATH",
+          "pattern": "constant"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 118,
+          "col": 30,
+          "snippet": "LD_CONTEXT_PATH",
+          "pattern": "constant"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 119,
+          "col": 29,
+          "snippet": "LD_CONTEXT_PATH",
+          "pattern": "constant"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 139,
+          "col": 20,
+          "snippet": "LD_CONTEXT_PATH",
+          "pattern": "constant"
+        },
+        {
+          "file": "bookmarks/urls.py",
+          "line": 162,
+          "col": 4,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/urls.py",
+          "line": 163,
+          "col": 25,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 12,
+          "col": 24,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 19,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 25,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 31,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 37,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 43,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 49,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 58,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 62,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 66,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 70,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 74,
+          "col": 30,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 80,
+          "col": 19,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/views/manifest.py",
+          "line": 88,
+          "col": 29,
+          "snippet": "settings.LD_CONTEXT_PATH",
+          "pattern": "settings.attr"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_CORS_ALLOWED_ORIGINS",
+      "flagsmith_name": "ld_cors_allowed_origins",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/middlewares.py",
+          "line": 67,
+          "col": 23,
+          "snippet": "settings.LD_CORS_ALLOWED_ORIGINS",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 258,
+          "col": 27,
+          "snippet": "os.getenv(\"LD_CORS_ALLOWED_ORIGINS\", \"\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 0.9,
+      "reason": "LLM: not a flag. CORS allowed origins is an infrastructure and security configuration setting, not a feature flag.",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_CSRF_TRUSTED_ORIGINS",
+      "flagsmith_name": "ld_csrf_trusted_origins",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 253,
+          "col": 19,
+          "snippet": "os.getenv(\"LD_CSRF_TRUSTED_ORIGINS\", \"\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 0.9,
+      "reason": "LLM: not a flag. This is an environment-specific security configuration for CSRF protection that defines trusted domains, not a feature being toggled or tuned by product teams.",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_DB_DATABASE",
+      "flagsmith_name": "ld_db_database",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 265,
+          "col": 18,
+          "snippet": "os.getenv(\"LD_DB_DATABASE\", \"linkding\")",
+          "pattern": "os.getenv"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 274,
+          "col": 17,
+          "snippet": "LD_DB_DATABASE",
+          "pattern": "constant"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_DB_ENGINE",
+      "flagsmith_name": "ld_db_engine",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 263,
+          "col": 16,
+          "snippet": "os.getenv(\"LD_DB_ENGINE\", \"sqlite\")",
+          "pattern": "os.getenv"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 271,
+          "col": 4,
+          "snippet": "LD_DB_ENGINE",
+          "pattern": "constant"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_DB_HOST",
+      "flagsmith_name": "ld_db_host",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 264,
+          "col": 14,
+          "snippet": "os.getenv(\"LD_DB_HOST\", \"localhost\")",
+          "pattern": "os.getenv"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 277,
+          "col": 17,
+          "snippet": "LD_DB_HOST",
+          "pattern": "constant"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_DB_OPTIONS",
+      "flagsmith_name": "ld_db_options",
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 269,
+          "col": 28,
+          "snippet": "os.getenv(\"LD_DB_OPTIONS\")",
+          "pattern": "os.getenvtruthy"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_DB_PASSWORD",
+      "flagsmith_name": "ld_db_password",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 267,
+          "col": 18,
+          "snippet": "os.getenv(\"LD_DB_PASSWORD\", None)",
+          "pattern": "os.getenv"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 276,
+          "col": 21,
+          "snippet": "LD_DB_PASSWORD",
+          "pattern": "constant"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Looks like a secret (rule 5); never sent to Flagsmith or an LLM.",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_DB_PORT",
+      "flagsmith_name": "ld_db_port",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 268,
+          "col": 14,
+          "snippet": "os.getenv(\"LD_DB_PORT\", None)",
+          "pattern": "os.getenv"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 278,
+          "col": 17,
+          "snippet": "LD_DB_PORT",
+          "pattern": "constant"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_DB_USER",
+      "flagsmith_name": "ld_db_user",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 266,
+          "col": 14,
+          "snippet": "os.getenv(\"LD_DB_USER\", \"linkding\")",
+          "pattern": "os.getenv"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 275,
+          "col": 17,
+          "snippet": "LD_DB_USER",
+          "pattern": "constant"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_MONOLITH_PATH",
+      "flagsmith_name": "ld_monolith_path",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/services/monolith.py",
+          "line": 17,
+          "col": 21,
+          "snippet": "settings.LD_MONOLITH_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 356,
+          "col": 20,
+          "snippet": "os.getenv(\"LD_MONOLITH_PATH\", \"monolith\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_SINGLEFILE_PATH",
+      "flagsmith_name": "ld_singlefile_path",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/services/singlefile.py",
+          "line": 18,
+          "col": 23,
+          "snippet": "settings.LD_SINGLEFILE_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 337,
+          "col": 22,
+          "snippet": "os.getenv(\"LD_SINGLEFILE_PATH\", \"single-file\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_SUPERUSER_NAME",
+      "flagsmith_name": "ld_superuser_name",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/management/commands/create_initial_superuser.py",
+          "line": 15,
+          "col": 26,
+          "snippet": "os.getenv(\"LD_SUPERUSER_NAME\", None)",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 0.9,
+      "reason": "LLM: not a flag. LD_SUPERUSER_NAME is an environment variable used for administrative account configuration, not a dynamic feature flag or product tuning parameter.",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_SUPERUSER_PASSWORD",
+      "flagsmith_name": "ld_superuser_password",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/management/commands/create_initial_superuser.py",
+          "line": 16,
+          "col": 30,
+          "snippet": "os.getenv(\"LD_SUPERUSER_PASSWORD\", None)",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Looks like a secret (rule 5); never sent to Flagsmith or an LLM.",
+      "excluded": true
+    },
+    {
+      "source_name": "LD_USE_X_FORWARDED_HOST",
+      "flagsmith_name": "ld_use_x_forwarded_host",
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 32,
+          "col": 24,
+          "snippet": "os.getenv(\"LD_USE_X_FORWARDED_HOST\", False) in (\n    True,\n    \"True\",\n    \"true\",\n    \"1\",\n)",
+          "pattern": "os.getenvin"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "OIDC_OP_AUTHORIZATION_ENDPOINT",
+      "flagsmith_name": "oidc_op_authorization_endpoint",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 218,
+          "col": 38,
+          "snippet": "os.getenv(\"OIDC_OP_AUTHORIZATION_ENDPOINT\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "OIDC_OP_JWKS_ENDPOINT",
+      "flagsmith_name": "oidc_op_jwks_endpoint",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 221,
+          "col": 29,
+          "snippet": "os.getenv(\"OIDC_OP_JWKS_ENDPOINT\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "OIDC_OP_TOKEN_ENDPOINT",
+      "flagsmith_name": "oidc_op_token_endpoint",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 219,
+          "col": 30,
+          "snippet": "os.getenv(\"OIDC_OP_TOKEN_ENDPOINT\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Looks like a secret (rule 5); never sent to Flagsmith or an LLM.",
+      "excluded": true
+    },
+    {
+      "source_name": "OIDC_OP_USER_ENDPOINT",
+      "flagsmith_name": "oidc_op_user_endpoint",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 220,
+          "col": 29,
+          "snippet": "os.getenv(\"OIDC_OP_USER_ENDPOINT\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "OIDC_RP_CLIENT_ID",
+      "flagsmith_name": "oidc_rp_client_id",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 222,
+          "col": 25,
+          "snippet": "os.getenv(\"OIDC_RP_CLIENT_ID\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 0.9,
+      "reason": "LLM: not a flag. OIDC_RP_CLIENT_ID is a static authentication and infrastructure credential, not a feature flag or dynamic product configuration.",
+      "excluded": true
+    },
+    {
+      "source_name": "OIDC_RP_CLIENT_SECRET",
+      "flagsmith_name": "oidc_rp_client_secret",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 223,
+          "col": 29,
+          "snippet": "os.getenv(\"OIDC_RP_CLIENT_SECRET\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Looks like a secret (rule 5); never sent to Flagsmith or an LLM.",
+      "excluded": true
+    },
+    {
+      "source_name": "OIDC_RP_SIGN_ALGO",
+      "flagsmith_name": "oidc_rp_sign_algo",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 224,
+          "col": 25,
+          "snippet": "os.getenv(\"OIDC_RP_SIGN_ALGO\", \"RS256\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 0.9,
+      "reason": "LLM: not a flag. OIDC_RP_SIGN_ALGO is standard authentication infrastructure configuration, not a runtime feature flag.",
+      "excluded": true
+    },
+    {
+      "source_name": "OIDC_USE_PKCE",
+      "flagsmith_name": "oidc_use_pkce",
+      "kind": "release_toggle",
+      "value_type": "bool",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 226,
+          "col": 21,
+          "snippet": "os.getenv(\"OIDC_USE_PKCE\", True) in (True, \"True\", \"true\", \"1\")",
+          "pattern": "os.getenvin"
+        }
+      ],
+      "confidence": 0.9,
+      "reason": "LLM: not a flag. OIDC_USE_PKCE is an authentication protocol/security configuration setting rather than a feature toggle controlled by a feature flag management tool.",
+      "excluded": true
+    },
+    {
+      "source_name": "SQLITE_ICU_EXTENSION_PATH",
+      "flagsmith_name": "sqlite_icu_extension_path",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/signals.py",
+          "line": 13,
+          "col": 13,
+          "snippet": "settings.SQLITE_ICU_EXTENSION_PATH",
+          "pattern": "settings.attr"
+        },
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 295,
+          "col": 1,
+          "snippet": "SQLITE_ICU_EXTENSION_PATH = './libicu.so'",
+          "pattern": "settings literal"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Infrastructure config (host, port, URL, path).",
+      "excluded": true
+    },
+    {
+      "source_name": "TZ",
+      "flagsmith_name": "tz",
+      "kind": "config_value",
+      "value_type": "str",
+      "values": {},
+      "value_sources": {},
+      "user_ids": null,
+      "occurrences": [
+        {
+          "file": "bookmarks/settings/base.py",
+          "line": 130,
+          "col": 13,
+          "snippet": "os.getenv(\"TZ\", \"UTC\")",
+          "pattern": "os.getenv"
+        }
+      ],
+      "confidence": 1.0,
+      "reason": "Framework/runtime setting, not a product flag.",
+      "excluded": true
+    }
+  ],
+  "files_to_change": [
+    "bookmarks/api/routes.py",
+    "bookmarks/services/assets.py",
+    "bookmarks/services/monolith.py",
+    "bookmarks/services/preview_image_loader.py",
+    "bookmarks/services/singlefile.py",
+    "bookmarks/services/tasks.py",
+    "bookmarks/settings/base.py",
+    "bookmarks/urls.py",
+    "bookmarks/utils.py",
+    "bookmarks/validators.py",
+    "bookmarks/views/auth.py",
+    "bookmarks/views/bookmarks.py",
+    "bookmarks/views/contexts.py"
+  ],
+  "remove_after_days": 30
+}

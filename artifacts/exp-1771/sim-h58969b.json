@@ -1,0 +1,26 @@
+{
+  "run": "h58969b",
+  "scenario": "healthy",
+  "n": 12000,
+  "exposed": {
+    "control": 6042,
+    "treatment": 5958
+  },
+  "dropped": {
+    "control": 0,
+    "treatment": 0
+  },
+  "conversions": {
+    "control": 578,
+    "treatment": 731
+  },
+  "errors": {
+    "control": 61,
+    "treatment": 64
+  },
+  "unassigned": 0,
+  "seed": 1978696433,
+  "duration_s": 1.4,
+  "log_path": "artifacts/exp-1771/sim_events.jsonl",
+  "label": "SIMULATED"
+}

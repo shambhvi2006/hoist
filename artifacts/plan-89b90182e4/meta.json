@@ -1,0 +1,29 @@
+{
+  "repo_path": "/Users/shambhvisharma/Desktop/hacks/flagsmith/workspace/demo",
+  "repo": "shambhvi2006/linkding",
+  "scan": {
+    "flags": 12,
+    "excluded": 35,
+    "files": 11,
+    "occurrences": 34,
+    "by_kind": {
+      "ops_switch": 4,
+      "release_toggle": 4,
+      "config_value": 4
+    },
+    "needs_check": 1,
+    "files_scanned": 92,
+    "env_files": [
+      ".env.sample",
+      "docker-compose.yml",
+      "scripts/test-environments/authelia-oidc/compose.yml",
+      "scripts/test-environments/postgres/compose.yml"
+    ],
+    "llm": "gemini",
+    "notes": [
+      "LD_FAVICON_PROVIDER (bookmarks/settings/base.py:301): default is not a literal, so Hoist can't compute its value; left for a human",
+      "LD_SINGLEFILE_UBLOCK_OPTIONS (bookmarks/settings/base.py:338): default is not a literal, so Hoist can't compute its value; left for a human"
+    ],
+    "seconds": 9.79
+  }
+}

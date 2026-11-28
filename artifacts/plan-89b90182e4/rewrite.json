@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "files_changed": 11,
+    "replaced": 20,
+    "by_llm": 1,
+    "needs_human": 0,
+    "helper": "bookmarks/hoist_flags.py",
+    "requirements": "pyproject.toml"
+  },
+  "helper_path": "bookmarks/hoist_flags.py",
+  "helper_import": "from bookmarks import hoist_flags",
+  "files_changed": [
+    "bookmarks/api/routes.py",
+    "bookmarks/services/assets.py",
+    "bookmarks/services/preview_image_loader.py",
+    "bookmarks/services/singlefile.py",
+    "bookmarks/services/tasks.py",
+    "bookmarks/settings/base.py",
+    "bookmarks/urls.py",
+    "bookmarks/validators.py",
+    "bookmarks/views/auth.py",
+    "bookmarks/views/bookmarks.py",
+    "bookmarks/views/contexts.py"
+  ],
+  "needs_human": [],
+  "groups": [
+    [
+      "Add hoist_flags helper backed by Flagsmith",
+      [
+        "bookmarks/hoist_flags.py"
+      ]
+    ],
+    [
+      "Read feature flags through Flagsmith",
+      [
+        "bookmarks/api/routes.py",
+        "bookmarks/services/assets.py",
+        "bookmarks/services/preview_image_loader.py",
+        "bookmarks/services/singlefile.py",
+        "bookmarks/services/tasks.py",
+        "bookmarks/settings/base.py",
+        "bookmarks/urls.py",
+        "bookmarks/validators.py",
+        "bookmarks/views/auth.py",
+        "bookmarks/views/bookmarks.py",
+        "bookmarks/views/contexts.py"
+      ]
+    ],
+    [
+      "Add flagsmith>=6.3.0",
+      [
+        "pyproject.toml"
+      ]
+    ],
+    [
+      "Add Flagsmith Code References workflow",
+      [
+        ".github/workflows/flagsmith-code-references.yml"
+      ]
+    ]
+  ],
+  "requirements_file": "pyproject.toml",
+  "workflow_path": ".github/workflows/flagsmith-code-references.yml"
+}

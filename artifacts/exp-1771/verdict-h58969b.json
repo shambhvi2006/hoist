@@ -1,0 +1,111 @@
+{
+  "decision": "ship",
+  "winner": "treatment",
+  "checks": [
+    {
+      "name": "sample_size",
+      "passed": true,
+      "numbers": {
+        "exposed": {
+          "control": 6042,
+          "treatment": 5958
+        },
+        "minimum_per_variant": 1000,
+        "hours_to_minimum": null
+      },
+      "rule": ">= 1,000 exposed identities per variant",
+      "explanation": "",
+      "blocking": true
+    },
+    {
+      "name": "traffic_split",
+      "passed": true,
+      "numbers": {
+        "observed": {
+          "control": 6042,
+          "treatment": 5958
+        },
+        "expected": {
+          "control": 6000.0,
+          "treatment": 6000.0
+        },
+        "observed_share_treatment": 0.4965,
+        "p_value": 0.44319355006719985
+      },
+      "rule": "chi-square goodness of fit vs planned split; p < 0.001 = mismatch",
+      "explanation": "",
+      "blocking": true
+    },
+    {
+      "name": "error_guardrail",
+      "passed": true,
+      "numbers": {
+        "control_error_rate": 0.0101,
+        "treatment_error_rate": 0.0107,
+        "difference_pp": 0.06,
+        "p_value": 0.7275259422555025,
+        "control_errors": 61,
+        "treatment_errors": 64
+      },
+      "rule": "treatment \u2212 control error rate > 1.0 pp and two-proportion z-test p < 0.01 = don't ship",
+      "explanation": "",
+      "blocking": true
+    },
+    {
+      "name": "segments",
+      "passed": true,
+      "numbers": {
+        "overall_effect_pp": 2.7,
+        "by_device": {
+          "desktop": {
+            "effect_pp": 2.54,
+            "ci_pp": [
+              0.79,
+              4.3
+            ],
+            "exposed": {
+              "control": 2427,
+              "treatment": 2413
+            },
+            "opposite": false
+          },
+          "mobile": {
+            "effect_pp": 2.81,
+            "ci_pp": [
+              1.37,
+              4.26
+            ],
+            "exposed": {
+              "control": 3615,
+              "treatment": 3545
+            },
+            "opposite": false
+          }
+        },
+        "flagged": []
+      },
+      "rule": "per device, effect opposite to overall with a 95% interval excluding 0 = flagged (does not block alone)",
+      "explanation": "",
+      "blocking": false
+    },
+    {
+      "name": "winner",
+      "passed": true,
+      "numbers": {
+        "win_probability": {
+          "control": 0.0,
+          "treatment": 1.0
+        },
+        "source": "Hoist (Beta-binomial, simulator log)",
+        "best": "treatment"
+      },
+      "rule": "win probability >= 95% for one variant",
+      "explanation": "",
+      "blocking": true
+    }
+  ],
+  "explanation": "The decision for this test is to ship the treatment variant. Please note that the traffic in this test was simulated. All checks passed, including sample size with 6,042 control and 5,958 treatment identities, and the error guardrail with a 0.06 percentage point error rate difference. Additionally, no device segments were flagged, and the treatment achieved a win probability of 1.0.",
+  "exposure_source": "simulator_log",
+  "simulated": true,
+  "run": "h58969b"
+}

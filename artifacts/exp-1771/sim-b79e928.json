@@ -1,0 +1,26 @@
+{
+  "run": "b79e928",
+  "scenario": "broken",
+  "n": 4000,
+  "exposed": {
+    "control": 2008,
+    "treatment": 1701
+  },
+  "dropped": {
+    "control": 0,
+    "treatment": 291
+  },
+  "conversions": {
+    "control": 192,
+    "treatment": 216
+  },
+  "errors": {
+    "control": 21,
+    "treatment": 107
+  },
+  "unassigned": 0,
+  "seed": 2013784205,
+  "duration_s": 1.2,
+  "log_path": "artifacts/exp-1771/sim_events.jsonl",
+  "label": "SIMULATED"
+}

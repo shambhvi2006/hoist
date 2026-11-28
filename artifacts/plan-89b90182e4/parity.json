@@ -1,0 +1,318 @@
+{
+  "plan_id": "plan-89b90182e4",
+  "rows": [
+    {
+      "flag": "ld_disable_asset_upload",
+      "env": "development",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_background_tasks",
+      "env": "development",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_login_form",
+      "env": "development",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_url_validation",
+      "env": "development",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_auth_proxy",
+      "env": "development",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_oidc",
+      "env": "development",
+      "old": true,
+      "new": true,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_refresh_favicons",
+      "env": "development",
+      "old": true,
+      "new": true,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_snapshots",
+      "env": "development",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_preview_max_size",
+      "env": "development",
+      "old": 5242880,
+      "new": 5242880,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_session_cookie_age",
+      "env": "development",
+      "old": 1209600,
+      "new": 1209600,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_singlefile_timeout_sec",
+      "env": "development",
+      "old": 120.0,
+      "new": 120.0,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_snapshot_pdf_max_size",
+      "env": "development",
+      "old": 15728640,
+      "new": 15728640,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_asset_upload",
+      "env": "staging",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_background_tasks",
+      "env": "staging",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_login_form",
+      "env": "staging",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_url_validation",
+      "env": "staging",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_auth_proxy",
+      "env": "staging",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_oidc",
+      "env": "staging",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_refresh_favicons",
+      "env": "staging",
+      "old": true,
+      "new": true,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_snapshots",
+      "env": "staging",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_preview_max_size",
+      "env": "staging",
+      "old": 5242880,
+      "new": 5242880,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_session_cookie_age",
+      "env": "staging",
+      "old": 1209600,
+      "new": 1209600,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_singlefile_timeout_sec",
+      "env": "staging",
+      "old": 120.0,
+      "new": 120.0,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_snapshot_pdf_max_size",
+      "env": "staging",
+      "old": 15728640,
+      "new": 15728640,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_asset_upload",
+      "env": "production",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_background_tasks",
+      "env": "production",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_login_form",
+      "env": "production",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_disable_url_validation",
+      "env": "production",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_auth_proxy",
+      "env": "production",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_oidc",
+      "env": "production",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_refresh_favicons",
+      "env": "production",
+      "old": true,
+      "new": true,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_enable_snapshots",
+      "env": "production",
+      "old": false,
+      "new": false,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_preview_max_size",
+      "env": "production",
+      "old": 5242880,
+      "new": 5242880,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_session_cookie_age",
+      "env": "production",
+      "old": 1209600,
+      "new": 1209600,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_singlefile_timeout_sec",
+      "env": "production",
+      "old": 120.0,
+      "new": 120.0,
+      "match": true,
+      "identity": null
+    },
+    {
+      "flag": "ld_snapshot_pdf_max_size",
+      "env": "production",
+      "old": 15728640,
+      "new": 15728640,
+      "match": true,
+      "identity": null
+    }
+  ],
+  "tests_before": {
+    "command": "python -m pytest -q -p no:cacheprovider -n auto",
+    "exit_code": 1,
+    "passed": 1377,
+    "failed": 3,
+    "errors": 0,
+    "skipped": 0,
+    "duration_s": 18.1,
+    "tail": "ive\u001b[39;49;00m\u001b[33m\"\u001b[39;49;00m] + fixture[\u001b[33m\"\u001b[39;49;00m\u001b[33marchived\u001b[39;49;00m\u001b[33m\"\u001b[39;49;00m]\u001b[90m\u001b[39;49;00m\n        )\u001b[90m\u001b[39;49;00m\n    \u001b[90m\u001b[39;49;00m\n        \u001b[96mself\u001b[39;49;00m.assertBookmarkUpdateResponse(response)\u001b[90m\u001b[39;49;00m\n>       \u001b[96mself\u001b[39;49;00m.assertVisibleBookmarks(response, fixture[\u001b[33m\"\u001b[39;49;00m\u001b[33mshared\u001b[39;49;00m\u001b[33m\"\u001b[39;49;00m])\u001b[90m\u001b[39;49;00m\n\n\u001b[1m\u001b[31mbookmarks/tests/test_bookmark_action_view.py\u001b[0m:1100: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\u001b[1m\u001b[31mbookmarks/tests/helpers.py\u001b[0m:319: in assertVisibleBookmarks\n    \u001b[0m\u001b[96mself\u001b[39;49;00m.assertIsNotNone(bookmark_list)\u001b[90m\u001b[39;49;00m\n\u001b[1m\u001b[31mE   AssertionError: unexpectedly None\u001b[0m\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m bookmarks/tests/test_bookmark_action_view.py::\u001b[1mBookmarkActionViewTestCase::test_archived_action_with_turbo_returns_bookmark_update\u001b[0m - AssertionError: unexpectedly None\n\u001b[31mFAILED\u001b[0m bookmarks/tests/test_bookmark_action_view.py::\u001b[1mBookmarkActionViewTestCase::test_index_action_with_turbo_returns_bookmark_update\u001b[0m - AssertionError: unexpectedly None\n\u001b[31mFAILED\u001b[0m bookmarks/tests/test_bookmark_action_view.py::\u001b[1mBookmarkActionViewTestCase::test_shared_action_with_turbo_returns_bookmark_update\u001b[0m - AssertionError: unexpectedly None\n\u001b[31m\u001b[31m\u001b[1m3 failed\u001b[0m, \u001b[32m1377 passed\u001b[0m, \u001b[32m58 subtests passed\u001b[0m\u001b[31m in 17.01s\u001b[0m\u001b[0m\n"
+  },
+  "tests_after": {
+    "command": "python -m pytest -q -p no:cacheprovider -n auto",
+    "exit_code": 1,
+    "passed": 1377,
+    "failed": 3,
+    "errors": 0,
+    "skipped": 0,
+    "duration_s": 19.3,
+    "tail": "ive\u001b[39;49;00m\u001b[33m\"\u001b[39;49;00m] + fixture[\u001b[33m\"\u001b[39;49;00m\u001b[33marchived\u001b[39;49;00m\u001b[33m\"\u001b[39;49;00m]\u001b[90m\u001b[39;49;00m\n        )\u001b[90m\u001b[39;49;00m\n    \u001b[90m\u001b[39;49;00m\n        \u001b[96mself\u001b[39;49;00m.assertBookmarkUpdateResponse(response)\u001b[90m\u001b[39;49;00m\n>       \u001b[96mself\u001b[39;49;00m.assertVisibleBookmarks(response, fixture[\u001b[33m\"\u001b[39;49;00m\u001b[33mshared\u001b[39;49;00m\u001b[33m\"\u001b[39;49;00m])\u001b[90m\u001b[39;49;00m\n\n\u001b[1m\u001b[31mbookmarks/tests/test_bookmark_action_view.py\u001b[0m:1100: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\u001b[1m\u001b[31mbookmarks/tests/helpers.py\u001b[0m:319: in assertVisibleBookmarks\n    \u001b[0m\u001b[96mself\u001b[39;49;00m.assertIsNotNone(bookmark_list)\u001b[90m\u001b[39;49;00m\n\u001b[1m\u001b[31mE   AssertionError: unexpectedly None\u001b[0m\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m bookmarks/tests/test_bookmark_action_view.py::\u001b[1mBookmarkActionViewTestCase::test_archived_action_with_turbo_returns_bookmark_update\u001b[0m - AssertionError: unexpectedly None\n\u001b[31mFAILED\u001b[0m bookmarks/tests/test_bookmark_action_view.py::\u001b[1mBookmarkActionViewTestCase::test_index_action_with_turbo_returns_bookmark_update\u001b[0m - AssertionError: unexpectedly None\n\u001b[31mFAILED\u001b[0m bookmarks/tests/test_bookmark_action_view.py::\u001b[1mBookmarkActionViewTestCase::test_shared_action_with_turbo_returns_bookmark_update\u001b[0m - AssertionError: unexpectedly None\n\u001b[31m\u001b[31m\u001b[1m3 failed\u001b[0m, \u001b[32m1377 passed\u001b[0m, \u001b[32m58 subtests passed\u001b[0m\u001b[31m in 18.20s\u001b[0m\u001b[0m\n"
+  },
+  "evaluated_with": "Flagsmith Python SDK, server-side key per environment",
+  "matched": 36,
+  "total": 36,
+  "all_match": true,
+  "ready_for_pr": false
+}

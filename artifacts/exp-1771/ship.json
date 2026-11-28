@@ -1,0 +1,9 @@
+{
+  "flag": "ld_enable_snapshots",
+  "winner": "treatment",
+  "weights": {
+    "control": 0.0,
+    "treatment": 100.0
+  },
+  "environment_default_enabled": true
+}
