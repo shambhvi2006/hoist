@@ -20,6 +20,16 @@ START, END = "<!-- hoist:numbers -->", "<!-- /hoist:numbers -->"
 MANUAL_ESTIMATE = ROOT / "docs/MANUAL_ESTIMATE.md"
 
 
+def _last_event(run: str, action: str) -> dict | None:
+    import json
+
+    log = store.ART / "runs" / f"{run}.jsonl"
+    if not log.exists():
+        return None
+    hits = [json.loads(ln) for ln in log.read_text().splitlines() if f'"action":"{action}"' in ln]
+    return hits[-1] if hits else None
+
+
 def render(run: str) -> str:
     b = store.bundle(run)
     plan, meta, apply, rw, par, pr = b["plan"], b["meta"] or {}, b["apply"], b["rewrite"], b["parity"], b["pr"]
@@ -55,6 +65,10 @@ def render(run: str) -> str:
                          f"{w['win_probability'][w['best']]:.1%}; failed checks: {', '.join(failed) or 'none'} |")
         if e["cleanup"]:
             lines.append(f"| Cleanup PR | {e['cleanup']['url']} |")
+        elif (ct := _last_event(run, "tests_after_cleanup")) and not ct["ok"]:
+            r = ct["result"]
+            lines.append(f"| Cleanup PR | **not opened**: repo tests after removing the flag: {r['passed']} passed, "
+                         f"{r['failed']} failed (tests written for the old off state need a human) |")
     if MANUAL_ESTIMATE.exists():
         lines += ["", MANUAL_ESTIMATE.read_text().strip()]
     return "\n".join(lines)

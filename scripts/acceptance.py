@@ -92,8 +92,13 @@ def a3() -> str:
     t = p.get("tests_after")
     if not t:
         raise Skip("parity ok but tests were not run")
-    assert t["exit_code"] == 0 and not t["failed"] and not t["errors"], f"tests: {t['failed']} failed"
-    return f"parity {p['matched']}/{p['total']}; tests {t['passed']} passed"
+    b = p.get("tests_before") or {}
+    # no regressions: the repo's own pre-existing failures (measured before migrating) are allowed
+    base_f, base_e = b.get("failed", 0) or 0, b.get("errors", 0) or 0
+    assert (t["failed"] or 0) <= base_f and (t["errors"] or 0) <= base_e, \
+        f"tests: {t['failed']} failed after vs {base_f} before"
+    pre = f" ({base_f} failed before and after: pre-existing in the repo)" if base_f else ""
+    return f"parity {p['matched']}/{p['total']}; tests {t['passed']} passed{pre}"
 
 
 def a4() -> str:
