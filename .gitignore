@@ -13,3 +13,4 @@ ui/dist/
 *.pdf
 !tests/fixtures/**/.env.*
 video/*.mp4
+video/build/

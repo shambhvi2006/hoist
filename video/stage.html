@@ -1,0 +1,514 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:-apple-system,'SF Pro Display','Helvetica Neue',sans-serif;color:#f1f5f9;
+ background:radial-gradient(1200px 700px at 15% 10%,#13213d 0%,transparent 60%),radial-gradient(1000px 700px at 90% 90%,#241445 0%,transparent 60%),#060a13}
+.mono{font-family:'SF Mono',Menlo,monospace}
+#scene{position:absolute;inset:0}
+.abs{position:absolute}
+/* top bar */
+#top{position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:center;padding:0 52px;gap:26px}
+.brand{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;letter-spacing:-.5px}
+.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 6px 24px rgba(34,197,94,.35)}
+#steps{display:flex;gap:8px;margin-left:30px}
+.st{font-size:19px;font-weight:600;padding:9px 16px;border-radius:999px;color:#64748b;background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.12);white-space:nowrap}
+.st.done{color:#86efac;background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.25)}
+.st.cur{color:#04120a;background:#22c55e;border-color:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.simtag{margin-left:auto;background:#7c3aed;color:#fff;font-weight:800;font-size:18px;letter-spacing:1.5px;padding:9px 16px;border-radius:10px}
+/* panels */
+.panel{position:absolute;border-radius:26px;background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(10,15,30,.92));border:1px solid rgba(148,163,184,.16);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+#anim{left:52px;top:116px;width:880px;height:820px}
+#browser{left:960px;top:116px;width:908px;height:820px;background:#f6f6f4}
+.bbar{height:46px;background:#1e293b;display:flex;align-items:center;padding:0 18px;gap:9px}
+.dot{width:13px;height:13px;border-radius:50%}
+.url{margin-left:18px;flex:1;height:28px;border-radius:8px;background:#0f172a;color:#94a3b8;font-size:15px;display:flex;align-items:center;padding:0 14px}
+#vp{position:absolute;left:0;top:46px;right:0;bottom:0;overflow:hidden}
+#cam{position:absolute;left:0;top:0;transform-origin:0 0}
+#cam img{display:block}
+.ring{position:absolute;border:5px solid #22c55e;border-radius:14px;box-shadow:0 0 0 9999px rgba(2,6,23,.28),0 0 30px rgba(34,197,94,.6)}
+.ring.red{border-color:#ef4444;box-shadow:0 0 0 9999px rgba(2,6,23,.28),0 0 30px rgba(239,68,68,.6)}
+.plabel{position:absolute;left:34px;top:26px;font-size:17px;font-weight:800;letter-spacing:2.5px;color:#64748b}
+/* subtitles */
+#subs{position:absolute;left:0;right:0;bottom:30px;height:90px;display:flex;justify-content:center;align-items:center}
+.sub{position:absolute;max-width:1500px;text-align:center;font-size:31px;font-weight:600;line-height:1.3;color:#fff;
+ background:rgba(2,6,23,.78);padding:12px 26px;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+/* generic bits */
+.card{background:#0b1222;border:1px solid #23314d;border-radius:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;font:600 20px 'SF Mono',Menlo,monospace;padding:9px 14px;border-radius:10px;white-space:nowrap}
+.cg{background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.35)}
+.ca{background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
+.cx{background:rgba(148,163,184,.1);color:#94a3b8;border:1px solid rgba(148,163,184,.25)}
+.cr{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+.cp{background:rgba(139,92,246,.16);color:#c4b5fd;border:1px solid rgba(139,92,246,.45)}
+.box{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;font-weight:800;text-align:center}
+.big{font-size:84px;font-weight:900;letter-spacing:-2px}
+.lbl{font-size:20px;color:#94a3b8;font-weight:600}
+.stamp{position:absolute;white-space:nowrap;font-weight:900;letter-spacing:2px;border:7px solid;border-radius:16px;padding:10px 26px;text-transform:uppercase}
+.hand{position:absolute;font-size:64px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+.btn{position:absolute;border-radius:14px;font-weight:800;font-size:26px;padding:16px 30px;background:#16a34a;color:#fff;box-shadow:0 10px 30px rgba(22,163,74,.35)}
+code{font-family:'SF Mono',Menlo,monospace}
+.codecard{font:23px/1.75 'SF Mono',Menlo,monospace;color:#cbd5e1;padding:26px 30px;white-space:pre}
+.s{color:#fca5a5}.k{color:#93c5fd}.c{color:#64748b}.g{color:#86efac}.y{color:#fcd34d}.r{color:#f87171}.p{color:#c4b5fd}
+.hl{border-radius:6px;padding:0 4px}
+.track{position:absolute;height:6px;border-radius:3px;background:rgba(148,163,184,.18);overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;transform-origin:0 50%}
+</style></head>
+<body><div id="scene"></div>
+<script>
+// ---------- tiny deterministic animation kit (seeked frame by frame) ----------
+const TICK = [];
+const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+const add = (parent, h, css) => { const e = typeof h === 'string' ? $(h) : h; if (css) Object.assign(e.style, css); parent.appendChild(e); return e; };
+const els = (x) => typeof x === 'string' ? [...document.querySelectorAll(x)] : (x instanceof Element ? [x] : [...x]);
+const EASE = 'cubic-bezier(.2,.85,.25,1)';
+function anim(x, kf, t, d = .6, easing = EASE, fill = 'both') { els(x).forEach(e => e.animate(kf, { delay: t * 1000, duration: d * 1000, fill, easing })); }
+const later = (x, kf, t, d = .6, easing = EASE) => anim(x, kf, t, d, easing, 'forwards');
+const show = (x, t, d = .5) => anim(x, [{ opacity: 0 }, { opacity: 1 }], t, d, 'linear');
+const hide = (x, t, d = .4) => later(x, [{ opacity: 1 }, { opacity: 0 }], t, d, 'linear');
+const up = (x, t, d = .6, dy = 36) => anim(x, [{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'translateY(0)' }], t, d);
+const pop = (x, t, d = .55) => anim(x, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.08)', offset: .65 }, { opacity: 1, transform: 'scale(1)' }], t, d, 'ease-out');
+const slam = (x, t, rot = -8) => anim(x, [{ opacity: 0, transform: `scale(2.6) rotate(${rot}deg)` }, { opacity: 1, transform: `scale(.94) rotate(${rot}deg)`, offset: .7 }, { opacity: 1, transform: `scale(1) rotate(${rot}deg)` }], t, .45, 'ease-in');
+const stagger = (x, t, gap, fn, ...a) => els(x).forEach((e, i) => fn(e, t + i * gap, ...a));
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const eio = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eout = (p) => 1 - Math.pow(1 - p, 3);
+function count(el, from, to, t0, t1, fmt = (v) => Math.round(v).toLocaleString('en-US')) {
+  TICK.push((T) => { el.textContent = fmt(from + (to - from) * eout(clamp((T - t0) / (t1 - t0)))); });
+}
+function pulse(x, t, n = 2, color = 'rgba(34,197,94,.7)') {
+  anim(x, [{ boxShadow: `0 0 0 0 ${color}` }, { boxShadow: `0 0 0 22px rgba(0,0,0,0)` }], t, .9, 'ease-out');
+}
+let R = 1; const rnd = () => (R = (R * 16807) % 2147483647) / 2147483647;
+
+// ---------- chrome ----------
+const STEPS = ['Find', 'Migrate ✋', 'Prove', 'PR ✋', 'Experiment ✋', 'Review', 'Ship ✋', 'Cleanup ✋'];
+function topbar(root, cur, sim) {
+  const t = add(root, `<div id="top"><div class="brand"><div class="logo">⇡</div>Hoist</div><div id="steps"></div></div>`);
+  STEPS.forEach((s, i) => add(t.querySelector('#steps'), `<div class="st ${i < cur ? 'done' : i === cur ? 'cur' : ''}">${i < cur ? '✓ ' : ''}${s}</div>`));
+  if (sim) add(t, `<div class="simtag">SIMULATED TRAFFIC</div>`);
+  if (cur >= 0) pop(t.querySelectorAll('.st')[cur], .15, .5);
+  return t;
+}
+function subs(root, D) {
+  const box = add(root, `<div id="subs"></div>`);
+  D.sents.forEach((s) => {
+    const e = add(box, `<div class="sub">${s.text}</div>`);
+    anim(e, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }], s.s - .08, .25);
+    later(e, [{ opacity: 1 }, { opacity: 0 }], s.e + .02, .14, 'linear');
+  });
+}
+// screenshot in a browser frame with a smooth eased camera.  keys: [{t, x, y, w, d}]
+const IMGH = { '03_plan.png': 1800, '04_migrate.png': 1800, '05_parity.png': 2200, '06_pr.png': 1800, '07_experiment.png': 900, '08_broken.png': 1500, '09_healthy.png': 1800 };
+function browser(root, img, imgW, url, keys, rings = []) {
+  const b = add(root, `<div class="panel" id="browser"><div class="bbar"><div class="dot" style="background:#ef4444"></div><div class="dot" style="background:#f59e0b"></div><div class="dot" style="background:#22c55e"></div><div class="url mono">${url}</div></div><div id="vp"><div id="cam"><img src="img/${img}" width="${imgW}"></div></div></div>`);
+  const cam = b.querySelector('#cam'), VW = 908;
+  rings.forEach(r => { const e = add(cam, `<div class="ring ${r.red ? 'red' : ''}"></div>`, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' }); show(e, r.t, .3); hide(e, r.t2, .3); });
+  TICK.push((T) => {
+    let k = keys[0];
+    let x = k.x, y = k.y, w = k.w;
+    for (let i = 1; i < keys.length; i++) {
+      const n = keys[i], d = n.d || 1.0;
+      if (T >= n.t) {
+        const p = eio(clamp((T - n.t) / d));
+        x = x + (n.x - x) * p; y = y + (n.y - y) * p; w = w + (n.w - w) * p;
+      }
+    }
+    const s = VW / w, vh = 774 / s;
+    y = Math.max(0, Math.min(y, IMGH[img] - vh));
+    cam.style.transform = `translate(${-x * s}px,${-y * s}px) scale(${s})`;
+  });
+  anim(b, [{ opacity: 0, transform: 'translateX(60px)' }, { opacity: 1, transform: 'none' }], .1, .6);
+  return b;
+}
+function animPanel(root, label) {
+  const p = add(root, `<div class="panel" id="anim"><div class="plabel">${label}</div></div>`);
+  anim(p, [{ opacity: 0, transform: 'translateX(-60px)' }, { opacity: 1, transform: 'none' }], 0, .6);
+  return p;
+}
+function arrow(parent, x1, y1, x2, y2, t, d = .5, color = '#334155', w = 4) {
+  const len = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+  const e = add(parent, `<div class="abs" style="left:${x1}px;top:${y1 - w / 2}px;width:${len}px;height:${w}px;background:${color};border-radius:${w}px;transform-origin:0 50%;transform:rotate(${ang}deg)"></div>`);
+  anim(e, [{ transform: `rotate(${ang}deg) scaleX(0)` }, { transform: `rotate(${ang}deg) scaleX(1)` }], t, d);
+  return e;
+}
+function travel(e, pts, t, d, easing = 'ease-in-out') { // pts: [[x,y],...]
+  anim(e, pts.map((p, i) => ({ transform: `translate(${p[0]}px,${p[1]}px)`, opacity: i === 0 || i === pts.length - 1 ? 0 : 1, offset: i / (pts.length - 1) })), t, d, easing);
+}
+
+// ---------- scenes ----------
+const SC = {};
+
+SC.hook = (root, D, S, E) => {
+  const lines = ['LD_ENABLE_SNAPSHOTS', 'LD_DISABLE_LOGIN_FORM', 'LD_ENABLE_OIDC', 'LD_DISABLE_URL_VALIDATION', 'LD_SESSION_COOKIE_AGE', 'LD_DISABLE_ASSET_UPLOAD'];
+  const code = add(root, `<div class="abs card codecard" style="left:330px;top:200px;width:1260px;padding:34px 44px;font-size:30px"></div>`);
+  lines.forEach((l, i) => add(code, `<div>${l.toLowerCase().replace('ld_', '')} = os.getenv(<span class="hl s">"${l}"</span>, False)</div>`));
+  const ls = code.querySelectorAll('div'); stagger(ls, .2, .22, up, .45, 20);
+  anim(code, [{ opacity: 0 }, { opacity: 1 }], 0, .3);
+  // highlight as hidden flags
+  stagger(code.querySelectorAll('.hl'), S(1) + .1, .12, (e, t) => anim(e, [{ background: 'transparent', color: '#fca5a5' }, { background: 'rgba(245,158,11,.28)', color: '#fde68a' }], t, .35));
+  const tag = add(root, `<div class="abs chip ca" style="left:1180px;top:150px;font-size:26px">🙈 ${'hidden feature flags'}</div>`); pop(tag, S(1) + .3);
+  // collapse and send to Flagsmith
+  const T3 = S(2);
+  later(code, [{ transform: 'none', opacity: 1 }, { transform: 'translate(-560px,120px) scale(.45)', opacity: .5 }], T3, .7);
+  hide(tag, T3, .3);
+  const logo = add(root, `<div class="abs" style="left:880px;top:430px;width:160px;height:160px;border-radius:38px;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:96px;box-shadow:0 20px 70px rgba(34,197,94,.5)">⇡</div>`);
+  pop(logo, T3 + .25, .6);
+  const name = add(root, `<div class="abs" style="left:860px;top:610px;width:200px;text-align:center;font-size:44px;font-weight:900">Hoist</div>`); up(name, T3 + .45);
+  const fs = add(root, `<div class="box cp" style="left:1330px;top:380px;width:340px;height:260px;font-size:40px;border-radius:28px;border-width:2px">🚩<div style="margin-top:8px">Flagsmith</div><div class="lbl" style="margin-top:8px;color:#c4b5fd">targeting · audit log · experiments</div></div>`);
+  pop(fs, T3 + .7, .6);
+  for (let i = 0; i < 6; i++) {
+    const c = add(root, `<div class="abs chip cg" style="left:0;top:0;font-size:18px">${lines[i].toLowerCase()}</div>`);
+    travel(c, [[420, 470 + i * 26], [760, 380 + i * 50], [1150, 380 + i * 50], [1380, 470 + i * 14]], T3 + 1.0 + i * .22, 1.5);
+  }
+  const ok = add(root, `<div class="abs chip cg" style="left:1340px;top:680px;font-size:26px">✓ nothing broke: parity 36/36</div>`); pop(ok, E(2) - .6);
+};
+
+SC.problem = (root, D, S, E) => {
+  add(root, `<div class="abs" style="left:110px;top:110px;font-size:52px;font-weight:900;letter-spacing:-1px">linkding <span style="color:#64748b;font-weight:600;font-size:30px">· real open-source app · fork shambhvi2006/linkding</span></div>`);
+  up('#scene > div:last-child', .1);
+  const code = add(root, `<div class="abs card codecard" style="left:110px;top:220px;width:1000px;font-size:21px"><span class="c"># bookmarks/settings/base.py  @ 27b7303</span>
+<div>LD_DISABLE_URL_VALIDATION = <span class="hl">os.getenv(<span class="s">"LD_DISABLE_URL_VALIDATION"</span>, False)</span> in (…</div><div>LD_DISABLE_BACKGROUND_TASKS = <span class="hl">os.getenv(<span class="s">"LD_DISABLE_BACKGROUND_TASKS"</span>, …</span></div><div>SESSION_COOKIE_AGE = int(<span class="hl">os.getenv(<span class="s">"LD_SESSION_COOKIE_AGE"</span>, 1209600)</span>)</div><div>LD_DISABLE_LOGIN_FORM = <span class="hl">os.getenv(<span class="s">"LD_DISABLE_LOGIN_FORM"</span>, False)</span> in (…</div><div>LD_ENABLE_OIDC = <span class="hl">os.getenv(<span class="s">"LD_ENABLE_OIDC"</span>, False)</span> in (True, …</div><div>LD_ENABLE_SNAPSHOTS = <span class="hl">os.getenv(<span class="s">"LD_ENABLE_SNAPSHOTS"</span>, False)</span> in (…</div>
+<span class="c"># bookmarks/views/contexts.py</span>
+<div>self.snapshots_enabled = settings.<span class="hl">LD_ENABLE_SNAPSHOTS</span></div></div>`);
+  up(code, .3);
+  stagger(code.querySelectorAll('.hl'), S(1) + .2, .2, (e, t) => anim(e, [{ background: 'transparent' }, { background: 'rgba(245,158,11,.3)' }], t, .3));
+  const pains = [['🔁', 'Change one?', 'Redeploy.'], ['🎯', 'Targeting', 'None'], ['📜', 'Audit log', 'None'], ['🧪', 'Experiments', 'None']];
+  pains.forEach((p, i) => {
+    const c = add(root, `<div class="abs card" style="left:1180px;top:${220 + i * 150}px;width:620px;height:126px;display:flex;align-items:center;gap:24px;padding:0 30px;border-color:rgba(239,68,68,.35)"><div style="font-size:54px">${p[0]}</div><div><div style="font-size:30px;font-weight:800">${p[1]}</div><div style="font-size:24px;color:#fca5a5;font-weight:700">✕ ${p[2]}</div></div></div>`);
+    anim(c, [{ opacity: 0, transform: 'translateX(80px)' }, { opacity: 1, transform: 'none' }], S(2) + i * (i == 0 ? 0 : .55) + (i ? .9 : 0), .5);
+  });
+};
+
+SC.pipeline = (root, D, S, E) => {
+  add(root, `<div class="abs" style="left:0;right:0;top:170px;text-align:center;font-size:56px;font-weight:900;letter-spacing:-1px">One pipeline. <span style="color:#22c55e">A human approves every write.</span></div>`);
+  up('#scene > div:last-child', .1);
+  const names = ['Find', 'Migrate', 'Prove', 'PR', 'Experiment', 'Review', 'Ship', 'Cleanup'], icons = ['🔍', '🚚', '🧾', '🔀', '🧪', '⚖️', '🚀', '🧹'], appr = [0, 1, 0, 1, 1, 0, 1, 1];
+  const n = 8, x0 = 110, gap = 225, y = 470;
+  const t0 = S(1), span = (E(1) - S(1)) / n;
+  for (let i = 0; i < n; i++) {
+    if (i) { const a = arrow(root, x0 + (i - 1) * gap + 150, y + 75, x0 + i * gap - 4, y + 75, t0 + i * span - .15, .25, '#22c55e', 5); }
+    const node = add(root, `<div class="abs card" style="left:${x0 + i * gap}px;top:${y}px;width:150px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:24px"><div style="font-size:52px">${icons[i]}</div><div style="font-size:22px;font-weight:800">${names[i]}</div></div>`);
+    pop(node, t0 + i * span, .45);
+    anim(node, [{ borderColor: '#23314d' }, { borderColor: '#22c55e' }], t0 + i * span + .2, .3);
+    if (appr[i]) {
+      const h = add(root, `<div class="hand" style="left:${x0 + i * gap + 44}px;top:${y - 100}px">✋</div>`);
+      pop(h, S(2) + .3 + i * .12, .5);
+      later(h, [{ transform: 'translateY(0)' }, { transform: 'translateY(-14px)' }, { transform: 'translateY(0)' }], S(2) + 1.2 + i * .12, .5);
+    }
+  }
+  const leg = add(root, `<div class="abs chip cg" style="left:560px;top:720px;font-size:26px">✋ = single-use approval token, minted only by a click in the UI</div>`);
+  pop(leg, S(2) + 1.4);
+};
+
+SC.find = (root, D, S, E) => {
+  const p = animPanel(root, 'STEP 1 · FIND');
+  // files -> parser
+  const files = add(p, `<div class="abs" style="left:40px;top:80px;width:220px;height:170px"></div>`);
+  for (let i = 0; i < 5; i++) add(files, `<div class="abs card" style="left:${i * 14}px;top:${i * 12}px;width:130px;height:110px;display:flex;align-items:flex-end;padding:10px;font:600 15px Menlo;color:#64748b">.py</div>`);
+  stagger(files.children, .4, .08, pop, .4);
+  const fl = add(p, `<div class="abs lbl" style="left:40px;top:225px"><b style="color:#fff;font-size:30px">92</b> Python files</div>`); up(fl, .9);
+  arrow(p, 250, 150, 360, 150, .9, .4, '#475569', 5);
+  const ts = add(p, `<div class="abs card" style="left:370px;top:80px;width:460px;height:180px;padding:18px 22px"><div style="font-size:24px;font-weight:800">🌳 tree-sitter</div><svg width="420" height="110" viewBox="0 0 420 110" style="margin-top:6px">
+  <g stroke="#22c55e" stroke-width="3" fill="none" class="tree"><path d="M210 12 L110 52 M210 12 L310 52 M110 52 L60 96 M110 52 L160 96 M310 52 L260 96 M310 52 L360 96" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>
+  <g fill="#86efac">${[[210, 12], [110, 52], [310, 52], [60, 96], [160, 96], [260, 96], [360, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9"/>`).join('')}</g></svg></div>`);
+  up(ts, 1.1);
+  anim(ts.querySelector('path'), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 1.4, 1.4);
+  stagger(ts.querySelectorAll('circle'), 1.4, .18, show, .2);
+  // sorting values into bins
+  const binF = add(p, `<div class="abs card" style="left:40px;top:540px;width:380px;height:250px;border-color:rgba(34,197,94,.5);padding:18px 22px"><div style="font-size:22px;font-weight:800;color:#86efac">🚩 Flags → Flagsmith</div><div class="big g" style="margin-top:8px">0</div></div>`);
+  const binX = add(p, `<div class="abs card" style="left:460px;top:540px;width:380px;height:250px;border-color:rgba(148,163,184,.4);padding:18px 22px"><div style="font-size:22px;font-weight:800;color:#cbd5e1">🔒 Left out</div><div class="big" style="margin-top:8px;color:#cbd5e1">0</div><div class="lbl">secrets · infrastructure</div></div>`);
+  up([binF, binX], S(1) - .2);
+  const vals = [['LD_ENABLE_SNAPSHOTS', 1], ['LD_DB_PASSWORD', 0], ['LD_DISABLE_LOGIN_FORM', 1], ['OIDC_RP_CLIENT_SECRET', 0], ['LD_ENABLE_OIDC', 1], ['LD_DB_HOST', 0], ['LD_SESSION_COOKIE_AGE', 1], ['HOST_NAME', 0], ['LD_DISABLE_ASSET_UPLOAD', 1], ['LD_SUPERUSER_PASSWORD', 0]];
+  const ts0 = S(1) + .2, step = Math.max(.28, (E(2) - ts0 - 1.2) / vals.length);
+  vals.forEach(([v, f], i) => {
+    const c = add(p, `<div class="abs chip ${f ? 'cg' : (v.match(/PASSWORD|SECRET/) ? 'cr' : 'cx')}" style="left:0;top:0;font-size:17px">${v.match(/PASSWORD|SECRET/) ? '🔑 ' : ''}${v}</div>`);
+    travel(c, [[300, 300], [300, 380], f ? [80, 470] : [500, 470], f ? [90, 690] : [510, 690]], ts0 + i * step, 1.2);
+  });
+  count(binF.querySelector('.big'), 0, 12, S(2), S(2) + 1.4);
+  count(binX.querySelector('.big'), 0, 35, S(2) + .3, S(2) + 1.7);
+  pulse(binF, S(2) + .2); pulse(binX, S(2) + .5, 1, 'rgba(148,163,184,.6)');
+  // LLM redaction
+  const llm = add(p, `<div class="abs card" style="left:40px;top:300px;width:800px;height:200px;padding:20px 24px;border-color:rgba(139,92,246,.6);background:#120d24"><div style="font-size:22px;font-weight:800;color:#c4b5fd">🤖 LLM · borderline names only</div>
+  <div class="mono" style="font-size:21px;margin-top:16px;color:#cbd5e1">OIDC_RP_CLIENT_SECRET = <span class="red1" style="color:#fca5a5">"8f2c…e91a"</span></div>
+  <div class="mono" style="font-size:21px;margin-top:10px;color:#cbd5e1">sent to LLM → <span style="background:#e2e8f0;color:#e2e8f0;border-radius:4px">██████████</span> <span class="g">[REDACTED]</span></div></div>`);
+  up(llm, S(3)); hide(llm, E(3) + .1, .3);
+  // approval
+  const btn = add(p, `<div class="btn" style="left:250px;top:360px">✋ Approve migration plan</div>`); pop(btn, S(4));
+  const hand = add(p, `<div class="hand" style="left:0;top:0">👆</div>`);
+  anim(hand, [{ transform: 'translate(700px,560px)', opacity: 0 }, { transform: 'translate(560px,400px)', opacity: 1, offset: .7 }, { transform: 'translate(560px,410px) scale(.9)', opacity: 1 }], S(4) + .2, .8);
+  later(btn, [{ transform: 'scale(1)' }, { transform: 'scale(.94)' }, { transform: 'scale(1)' }], S(4) + 1, .25);
+  const st = add(p, `<div class="stamp" style="left:300px;top:250px;color:#22c55e;border-color:#22c55e;font-size:40px">Approved</div>`); slam(st, S(4) + 1.15);
+
+  browser(root, '03_plan.png', 1440, 'localhost:8010 · replay of a real run', [
+    { t: 0, x: 0, y: 40, w: 1080 },
+    { t: S(1) - .3, x: 20, y: 250, w: 1040, d: .9 },
+    { t: S(2) + .4, x: 20, y: 380, w: 1040, d: 1.0 },
+    { t: S(2) + 2.6, x: 20, y: 900, w: 1040, d: 1.1 },
+    { t: S(3) + .2, x: 20, y: 1580, w: 1040, d: 1.1 },
+    { t: S(4), x: 0, y: 100, w: 1080, d: 1.0 },
+  ], [
+    { x: 40, y: 258, w: 600, h: 88, t: S(2), t2: S(2) + 2.4 },
+    { x: 846, y: 258, w: 196, h: 88, t: S(2) + .5, t2: S(2) + 2.4 },
+  ]);
+};
+
+SC.migrate = (root, D, S, E) => {
+  const p = animPanel(root, 'STEP 2 · MIGRATE');
+  const bx = (x, cls, ic, t1, t2) => add(p, `<div class="box ${cls}" style="left:${x}px;top:90px;width:220px;height:170px;border:2px solid;font-size:26px"><div style="font-size:52px">${ic}</div>${t1}<div class="lbl" style="font-size:16px">${t2}</div></div>`);
+  const h = bx(40, 'cg', '⇡', 'Hoist', 'code decides'), m = bx(330, '', '🔌', 'MCP server', 'Flagsmith MCP'), f = bx(620, 'cp', '🚩', 'Flagsmith', 'project 56768');
+  Object.assign(m.style, { background: 'rgba(59,130,246,.14)', color: '#93c5fd', borderColor: 'rgba(59,130,246,.5)' });
+  stagger([h, m, f], S(0), .2, pop);
+  const tools = ['create_feature', 'create_feature', 'update_feature_state', 'create_feature', 'update_feature_state', 'create_feature', 'update_feature_state', 'create_feature'];
+  tools.forEach((n, i) => {
+    const c = add(p, `<div class="abs chip" style="left:0;top:0;font-size:14px;background:#1e3a8a;color:#bfdbfe;padding:5px 9px">${n}</div>`);
+    travel(c, [[200, 280], [330, 280], [560, 280], [700, 280]], S(1) + .2 + i * .42, 1.3, 'linear');
+  });
+  const cnt = add(p, `<div class="abs" style="left:40px;top:330px;display:flex;gap:20px"><div class="card" style="width:250px;padding:16px 20px"><div class="big g" style="font-size:64px">0</div><div class="lbl">features (11 new + 1)</div></div><div class="card" style="width:250px;padding:16px 20px"><div class="big p" style="font-size:64px">0</div><div class="lbl">environment values</div></div><div class="card" style="width:260px;padding:16px 20px"><div class="big y" style="font-size:64px">0</div><div class="lbl">reads rewritten</div></div></div>`);
+  up(cnt, S(1));
+  const bigs = cnt.querySelectorAll('.big');
+  count(bigs[0], 0, 12, S(1) + .3, E(1)); count(bigs[1], 0, 36, S(1) + .5, E(1) + .2); count(bigs[2], 0, 20, S(2) + .3, E(2));
+  const diff = add(p, `<div class="abs card mono" style="left:40px;top:510px;width:800px;padding:18px 22px;font-size:19px;line-height:1.7"><div class="c"># bookmarks/views/contexts.py</div><div class="r" style="background:rgba(239,68,68,.12)">- self.snapshots_enabled = settings.LD_ENABLE_SNAPSHOTS</div><div class="g" style="background:rgba(34,197,94,.12)">+ self.snapshots_enabled = hoist_flags.is_enabled(</div><div class="g" style="background:rgba(34,197,94,.12)">+     "ld_enable_snapshots")</div></div>`);
+  up(diff, S(2)); stagger(diff.querySelectorAll('div:nth-child(n+3)'), S(2) + .6, .25, up, .4, 10);
+  // fallback
+  const x = add(p, `<div class="abs" style="left:690px;top:70px;font-size:110px;color:#ef4444;font-weight:900">✕</div>`); pop(x, S(3) + .2);
+  later(f, [{ filter: 'none', opacity: 1 }, { filter: 'grayscale(1)', opacity: .45 }], S(3) + .2, .4);
+  const sh = add(p, `<div class="abs chip cg" style="left:40px;top:715px;font-size:22px">🛡 Flagsmith down → hoist_flags falls back to the old value</div>`); pop(sh, S(3) + .8);
+
+  browser(root, '04_migrate.png', 1440, 'localhost:8010 · replay of a real run', [
+    { t: 0, x: 0, y: 40, w: 1080 },
+    { t: S(1), x: 20, y: 120, w: 1040, d: .9 },
+    { t: S(1) + 3.2, x: 900, y: 700, w: 540, d: 1.1 },
+    { t: S(2), x: 20, y: 300, w: 1040, d: 1.0 },
+    { t: S(3), x: 40, y: 360, w: 720, d: 1.0 },
+  ], [
+    { x: 40, y: 258, w: 395, h: 86, t: S(1) + .9, t2: S(1) + 3 },
+    { x: 1100, y: 775, w: 322, h: 335, t: S(1) + 4.3, t2: E(1) + .2 },
+    { x: 850, y: 258, w: 192, h: 86, t: S(2) + .9, t2: E(2) },
+    { x: 56, y: 418, w: 840, h: 34, t: S(3) + 1, t2: D.dur },
+  ]);
+};
+
+SC.prove = (root, D, S, E) => {
+  const p = animPanel(root, 'STEP 3 · PROVE');
+  const envs = ['dev', 'staging', 'prod'];
+  const grid = add(p, `<div class="abs" style="left:40px;top:80px;width:520px"></div>`);
+  add(grid, `<div style="display:flex;gap:8px;margin-left:0;margin-bottom:8px">${envs.map(e => `<div class="lbl" style="width:160px;text-align:center">${e}</div>`).join('')}</div>`);
+  const cells = [];
+  for (let r = 0; r < 12; r++) {
+    const row = add(grid, `<div style="display:flex;gap:8px;margin-bottom:7px"></div>`);
+    for (let c = 0; c < 3; c++) cells.push(add(row, `<div style="width:160px;height:36px;border-radius:8px;background:rgba(148,163,184,.1);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#04120a">✓</div>`));
+  }
+  up(grid, S(0) + .2);
+  const order = cells.map((c, i) => [Math.floor(i / 3) + (i % 3) * 12, c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const g0 = S(1) + .6, gs = (E(2) - g0 - .2) / 36;
+  order.forEach((c, i) => anim(c, [{ background: 'rgba(148,163,184,.1)', transform: 'scale(.6)' }, { background: '#22c55e', transform: 'scale(1)' }], g0 + i * gs, .25));
+  const sdk = add(p, `<div class="abs card" style="left:600px;top:80px;width:240px;padding:18px;text-align:center"><div style="font-size:40px">🐍</div><div style="font-weight:800;font-size:20px">Flagsmith SDK</div><div class="lbl" style="font-size:16px">vs old code</div></div>`); pop(sdk, S(1));
+  const tot = add(p, `<div class="abs" style="left:600px;top:300px;width:240px;text-align:center"><div class="big g" style="font-size:96px">0</div><div class="lbl">of 36 match</div></div>`);
+  up(tot, S(1) + .5); count(tot.querySelector('.big'), 0, 36, g0, E(2) - .2);
+  pulse(tot.querySelector('.big'), E(2));
+  // tests
+  const tb = add(p, `<div class="abs" style="left:40px;top:640px;width:800px"></div>`);
+  [['before', '18.1s'], ['after', '19.3s']].forEach(([l, s], i) => {
+    const r = add(tb, `<div style="display:flex;align-items:center;gap:16px;margin-bottom:14px"><div style="width:90px;font-weight:800;font-size:22px">${l}</div><div style="position:relative;flex:1;height:44px;border-radius:10px;background:rgba(148,163,184,.1);overflow:hidden"><div class="bar" style="position:absolute;inset:0;background:linear-gradient(90deg,#15803d,#22c55e);transform-origin:0 50%"></div><div style="position:absolute;right:10px;top:7px;width:30px;height:30px;border-radius:6px;background:#ef4444"></div><div style="position:absolute;left:16px;top:8px;font-weight:800;font-size:21px;color:#04120a">1,377 passed</div><div style="position:absolute;right:50px;top:9px;font-weight:800;font-size:19px;color:#fca5a5">3 ✕</div></div></div>`);
+    up(r, S(3) + i * .5);
+    anim(r.querySelector('.bar'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(.955)' }], S(3) + .3 + i * .5, 1.1);
+  });
+  const same = add(p, `<div class="abs chip cg" style="left:250px;top:575px;font-size:21px">= identical · 3 failures already upstream</div>`); pop(same, S(3) + 2.6);
+  hide(sdk, S(3) - .2);
+
+  browser(root, '05_parity.png', 1440, 'localhost:8010 · replay of a real run', [
+    { t: 0, x: 0, y: 40, w: 1080 },
+    { t: S(1) + .2, x: 40, y: 330, w: 1000, d: .9 },
+    { t: S(1) + 2.4, x: 40, y: 1100, w: 1000, d: 2.2 },
+    { t: S(2) + .5, x: 0, y: 120, w: 1080, d: 1.0 },
+  ], [
+    { x: 40, y: 234, w: 326, h: 84, t: S(2) + 1.3, t2: E(2) + .4 },
+    { x: 376, y: 234, w: 666, h: 84, t: S(3) + .6, t2: D.dur },
+  ]);
+};
+
+SC.pr = (root, D, S, E) => {
+  const p = animPanel(root, 'STEP 4 · PULL REQUEST');
+  const btn = add(p, `<div class="btn" style="left:240px;top:90px">✋ Approve: open the PR</div>`); pop(btn, .3);
+  const hand = add(p, `<div class="hand" style="left:0;top:0">👆</div>`);
+  anim(hand, [{ transform: 'translate(700px,300px)', opacity: 0 }, { transform: 'translate(520px,130px)', opacity: 1, offset: .7 }, { transform: 'translate(520px,138px) scale(.9)', opacity: 1 }], .6, .8);
+  later(btn, [{ transform: 'scale(1)' }, { transform: 'scale(.94)' }, { transform: 'scale(1)' }], 1.4, .25);
+  hide(hand, 1.9, .3);
+  const pr = add(p, `<div class="abs card" style="left:40px;top:200px;width:800px;padding:24px 28px;background:#0d1117;border-color:#30363d">
+   <div style="font-size:27px;font-weight:800">Move 12 hand-rolled feature flags to Flagsmith <span style="color:#7d8590">#1</span></div>
+   <div style="margin-top:12px;display:flex;gap:12px;align-items:center"><span style="background:#238636;border-radius:999px;padding:6px 14px;font-weight:800;font-size:18px">⇅ Open</span><span class="lbl mono" style="font-size:16px">hoist/migrate-2026-11-28 → master</span></div>
+   <div class="rows" style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
+    <div class="chip ca warn" style="font-size:19px">⚠ 3 tests already failing upstream: review before merging</div>
+    <div class="chip cg" style="font-size:19px">✓ flag table: 12 flags, 3 environments</div>
+    <div class="chip cg" style="font-size:19px">✓ parity proof: 36/36 rows match</div>
+    <div class="chip cx" style="font-size:19px">20 reads rewritten in 11 files · +330 −20</div></div></div>`);
+  up(pr, 1.8); stagger(pr.querySelectorAll('.rows > div'), 2.3, .3, up, .4, 14);
+  pulse(pr.querySelector('.warn'), S(1) + .3, 1, 'rgba(245,158,11,.8)'); pulse(pr.querySelector('.warn'), S(1) + 1.2, 1, 'rgba(245,158,11,.8)');
+  const merge = add(p, `<div class="abs" style="left:40px;top:610px;width:800px;display:flex;align-items:center;gap:20px"><div style="background:#21262d;color:#7d8590;border:1px solid #30363d;border-radius:12px;padding:16px 26px;font-size:24px;font-weight:800">🔒 Merge pull request</div><div style="font-size:26px;font-weight:800">Hoist never merges. <span class="g">A human does.</span></div></div>`);
+  up(merge, S(2));
+
+  browser(root, '06_pr.png', 1440, 'github.com/shambhvi2006/linkding/pull/1', [
+    { t: 0, x: 90, y: 180, w: 960 },
+    { t: S(0) + 2.4, x: 160, y: 480, w: 830, d: 1.1 },
+    { t: S(1), x: 100, y: 330, w: 900, d: .9 },
+    { t: S(2), x: 160, y: 1200, w: 830, d: 1.2 },
+  ], [
+    { x: 186, y: 406, w: 780, h: 76, t: S(1) + .7, t2: E(1) + .3 },
+  ]);
+};
+
+SC.experiment = (root, D, S, E) => {
+  const p = animPanel(root, 'STEP 5 · EXPERIMENT');
+  const btn = add(p, `<div class="abs chip cg" style="left:40px;top:76px;font-size:22px">✋ approved · ld_enable_snapshots → experiment #1771</div>`); pop(btn, .5);
+  const gate = add(p, `<div class="box cp" style="left:340px;top:250px;width:180px;height:200px;border:2px solid;font-size:22px"><div style="font-size:48px">🚩</div>Flagsmith<div class="lbl" style="font-size:15px">get variant</div></div>`); pop(gate, S(0) + 1);
+  const lane = (y, cls, t, sub) => add(p, `<div class="abs card" style="left:600px;top:${y}px;width:240px;height:110px;padding:14px 18px"><div style="font-weight:800;font-size:22px" class="${cls}">${t}</div><div class="lbl" style="font-size:15px">${sub}</div></div>`);
+  const lc = lane(180, 'k', 'control', 'variant key "baseline"'), lt = lane(410, 'g', 'treatment', 'snapshots on');
+  up([lc, lt], S(1));
+  arrow(p, 520, 330, 600, 240, S(1) + .2, .3, '#475569'); arrow(p, 520, 370, 600, 460, S(1) + .3, .3, '#475569');
+  const users = add(p, `<div class="abs" style="left:40px;top:300px;font-size:60px">👥</div>`); pop(users, S(1));
+  R = 7;
+  const N = 44, u0 = S(1) + .6, ug = (D.dur - u0 - 1.6) / N;
+  for (let i = 0; i < N; i++) {
+    const tr = rnd() < .5, d = add(p, `<div class="abs" style="left:0;top:0;width:18px;height:18px;border-radius:50%;background:${tr ? '#22c55e' : '#60a5fa'}"></div>`);
+    travel(d, [[110, 330 + rnd() * 30], [330, 340], [420, 340], tr ? [610, 500] : [610, 270], tr ? [800, 500] : [800, 270]], u0 + i * ug, 1.5, 'linear');
+  }
+  const m = add(p, `<div class="abs" style="left:40px;top:600px;display:flex;gap:14px"><div class="chip cg" style="font-size:20px">🎯 goal: conversion ↑</div><div class="chip cr" style="font-size:20px">🛡 guardrail: errors ↓</div><div class="chip cx" style="font-size:20px">50 / 50</div></div>`);
+  stagger(m.children, S(1) + .8, .35, pop);
+  const sim = add(p, `<div class="stamp" style="left:250px;top:680px;color:#a78bfa;border-color:#a78bfa;font-size:40px">Simulated</div>`); slam(sim, S(2) + .4, -4);
+  browser(root, '07_experiment.png', 1440, 'localhost:8010 · replay of a real run', [
+    { t: 0, x: 0, y: 120, w: 1080 },
+    { t: S(1), x: 40, y: 280, w: 1000, d: 1.0 },
+    { t: S(1) + 2.5, x: 60, y: 330, w: 920, d: 1.0 },
+    { t: S(2), x: 20, y: 130, w: 1040, d: .9 },
+  ], [
+    { x: 40, y: 145, w: 1000, h: 46, t: S(2) + .5, t2: D.dur },
+  ]);
+};
+
+SC.broken = (root, D, S, E) => {
+  const p = animPanel(root, 'STEP 6 · REVIEW · BROKEN RUN');
+  const w = add(p, `<div class="abs" style="left:40px;top:80px;width:800px"><div class="lbl">treatment win probability</div><div style="display:flex;align-items:baseline;gap:16px"><div class="big g wp" style="font-size:120px">0%</div><div class="troph" style="font-size:90px">🏆</div></div></div>`);
+  up(w, .2); count(w.querySelector('.wp'), 0, 99.9, .5, S(0) + 3.2, (v) => v.toFixed(1) + '%');
+  pop(w.querySelector('.troph'), S(0) + 3);
+  const scan = add(p, `<div class="abs" style="left:0;top:0;width:880px;height:6px;background:linear-gradient(90deg,transparent,#fbbf24,transparent);box-shadow:0 0 30px #fbbf24"></div>`);
+  anim(scan, [{ transform: 'translateY(60px)', opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .9 }, { transform: 'translateY(800px)', opacity: 0 }], S(1), 1.6, 'ease-in-out');
+  // split bars
+  const sb = add(p, `<div class="abs" style="left:40px;top:300px;width:800px"><div style="font-size:24px;font-weight:800"><span class="r">✕</span> traffic split</div>
+   <div style="display:flex;gap:30px;margin-top:14px;align-items:flex-end;height:170px"><div style="width:140px;text-align:center"><div class="bc" style="height:150px;background:#60a5fa;border-radius:10px 10px 0 0;transform-origin:50% 100%"></div><div class="lbl">control 2,008</div></div><div style="width:140px;text-align:center;position:relative"><div class="bt" style="height:127px;background:#22c55e;border-radius:10px 10px 0 0;transform-origin:50% 100%"></div><div class="lbl">treatment 1,701</div></div><div class="ghosts" style="position:relative;width:300px;height:150px"></div></div></div>`);
+  up(sb, S(2) - .1);
+  anim(sb.querySelector('.bc'), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], S(2) + .2, .7);
+  anim(sb.querySelector('.bt'), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], S(2) + .35, .7);
+  R = 3; const gh = sb.querySelector('.ghosts');
+  for (let i = 0; i < 16; i++) { const g = add(gh, `<div class="abs" style="left:${rnd() * 40}px;top:0;font-size:26px">💥</div>`); anim(g, [{ transform: 'translate(0,0)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: `translate(${60 + rnd() * 200}px,${110 + rnd() * 40}px) rotate(${rnd() * 90}deg)`, opacity: .9 }], S(2) + 1 + i * .09, .9, 'ease-in'); }
+  const gl = add(p, `<div class="abs chip cr" style="left:390px;top:360px;font-size:20px">291 crashed before exposure</div>`); pop(gl, S(2) + 1.6);
+  // errors
+  const er = add(p, `<div class="abs" style="left:40px;top:560px;width:800px"><div style="font-size:24px;font-weight:800"><span class="r">✕</span> error guardrail</div>
+    <div style="display:flex;gap:40px;margin-top:12px"><div><div class="big k ec" style="font-size:64px">0.0%</div><div class="lbl">control errors</div></div><div style="font-size:60px;color:#64748b;align-self:center">→</div><div><div class="big r et" style="font-size:64px">0.0%</div><div class="lbl">treatment errors</div></div></div></div>`);
+  up(er, S(3) - .1);
+  count(er.querySelector('.ec'), 0, 1.05, S(3) + .1, S(3) + .8, v => v.toFixed(1) + '%'); count(er.querySelector('.et'), 0, 6.29, S(3) + .3, S(3) + 1.3, v => v.toFixed(1) + '%');
+  later(w, [{ filter: 'none', opacity: 1 }, { filter: 'grayscale(1)', opacity: .35 }], S(4), .3);
+  const st = add(p, `<div class="stamp" style="left:120px;top:110px;color:#ef4444;border-color:#ef4444;font-size:66px;background:rgba(20,5,8,.85)">Don't trust this</div>`); slam(st, S(4) + .1);
+  browser(root, '08_broken.png', 1440, 'localhost:8010/?vrun=b79e928 · replay', [
+    { t: 0, x: 30, y: 200, w: 1020 },
+    { t: S(1), x: 540, y: 280, w: 510, d: 1.0 },
+    { t: S(3) + .1, x: 540, y: 470, w: 510, d: .9 },
+    { t: S(4) - .3, x: 30, y: 760, w: 1020, d: .9 },
+  ], [
+    { x: 60, y: 330, w: 450, h: 90, t: .8, t2: S(1) },
+    { x: 566, y: 410, w: 460, h: 96, t: S(2) + .2, t2: E(2) + .2, red: 1 },
+    { x: 566, y: 513, w: 460, h: 74, t: S(3) + .9, t2: E(3) + .2, red: 1 },
+    { x: 42, y: 886, w: 996, h: 286, t: S(4) + .9, t2: D.dur, red: 1 },
+  ]);
+};
+
+SC.healthy = (root, D, S, E) => {
+  const p = animPanel(root, 'STEP 6 · REVIEW · HEALTHY RUN');
+  const u = add(p, `<div class="abs" style="left:40px;top:76px"><div class="big" style="font-size:80px"><span class="n">0</span> <span style="font-size:36px;color:#94a3b8;font-weight:700">simulated users</span></div></div>`);
+  up(u, .2); count(u.querySelector('.n'), 0, 12000, .4, E(0));
+  const checks = [['sample size', '6,042 / 5,958 exposed (min 1,000)'], ['traffic split', '49.7% treatment · p = 0.44'], ['error guardrail', '1.0% → 1.1% (+0.06 pp)'], ['segments', 'desktop +2.5 pp · mobile +2.8 pp'], ['winner', 'treatment >99.9%']];
+  const span = (E(1) - S(1)) / 5;
+  checks.forEach(([n, d], i) => {
+    const r = add(p, `<div class="abs card" style="left:40px;top:${200 + i * 82}px;width:800px;height:70px;display:flex;align-items:center;gap:18px;padding:0 20px"><div class="tick" style="width:40px;height:40px;border-radius:50%;background:#22c55e;color:#04120a;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center">✓</div><div style="font-size:24px;font-weight:800;width:210px">${n}</div><div class="mono lbl" style="font-size:18px">${d}</div></div>`);
+    up(r, S(1) - .3 + i * .08, .4);
+    pop(r.querySelector('.tick'), S(1) + i * span);
+    anim(r, [{ borderColor: '#23314d' }, { borderColor: '#22c55e' }], S(1) + i * span, .3);
+  });
+  // ship slider
+  const sl = add(p, `<div class="abs" style="left:40px;top:700px;width:800px"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:22px"><span class="k">control <span class="cv">50</span>%</span><span class="g">treatment <span class="tv">50</span>%</span></div><div style="position:relative;height:30px;margin-top:10px;border-radius:15px;background:#60a5fa;overflow:hidden"><div class="tf" style="position:absolute;right:0;top:0;bottom:0;width:100%;background:#22c55e;transform-origin:100% 50%;transform:scaleX(.5)"></div></div></div>`);
+  up(sl, S(2));
+  const tShip = S(2) + 2.6;
+  const btn = add(p, `<div class="btn" style="left:600px;top:618px;font-size:22px;padding:10px 22px">✋ Approve ship</div>`); pop(btn, S(2) + .6);
+  const hand = add(p, `<div class="hand" style="left:0;top:0">👆</div>`);
+  anim(hand, [{ transform: 'translate(840px,700px)', opacity: 0 }, { transform: 'translate(760px,630px)', opacity: 1, offset: .7 }, { transform: 'translate(760px,636px) scale(.9)', opacity: 1 }], S(2) + 1.2, .8);
+  hide(hand, tShip + .2);
+  anim(sl.querySelector('.tf'), [{ transform: 'scaleX(.5)' }, { transform: 'scaleX(1)' }], tShip, 1.2, 'ease-in-out');
+  count(sl.querySelector('.tv'), 50, 100, tShip, tShip + 1.2); count(sl.querySelector('.cv'), 50, 0, tShip, tShip + 1.2);
+  const ok = add(p, `<div class="stamp" style="left:560px;top:66px;color:#22c55e;border-color:#22c55e;font-size:44px;background:rgba(4,18,10,.9)">Shipped 🚀</div>`); slam(ok, tShip + 1.4, 6);
+  browser(root, '09_healthy.png', 1440, 'localhost:8010/?vrun=h58969b · replay', [
+    { t: 0, x: 30, y: 230, w: 1020 },
+    { t: S(1) - .2, x: 540, y: 300, w: 510, d: 1.0 },
+    { t: S(2), x: 30, y: 890, w: 1020, d: 1.1 },
+    { t: tShip, x: 30, y: 1060, w: 1020, d: .9 },
+  ], [
+    { x: 42, y: 912, w: 996, h: 236, t: S(2) + .9, t2: tShip },
+    { x: 42, y: 1172, w: 996, h: 166, t: tShip + 1, t2: D.dur },
+  ]);
+};
+
+SC.cleanup = (root, D, S, E) => {
+  add(root, `<div class="abs" style="left:110px;top:120px;font-size:50px;font-weight:900;letter-spacing:-1px">Step 7 · Cleanup PR <span style="font-size:30px;color:#94a3b8;font-weight:600">· a refusal, on purpose</span></div>`);
+  up('#scene > div:last-child', .1);
+  const code = add(root, `<div class="abs card codecard" style="left:110px;top:220px;width:860px;font-size:17px"><span class="c"># bookmarks/views/contexts.py</span>
+<div>self.snapshots_enabled = <span class="old">hoist_flags.is_enabled("ld_enable_snapshots")</span></div><div class="new g" style="height:0;opacity:0">self.snapshots_enabled = True   <span class="c"># shipped: always on</span></div></div>`);
+  up(code, .2);
+  anim(code.querySelector('.old'), [{ textDecoration: 'none', color: '#cbd5e1' }, { textDecoration: 'line-through', color: '#f87171' }], S(0) + 1.4, .3);
+  anim(code.querySelector('.new'), [{ height: '0px', opacity: 0 }, { height: '30px', opacity: 1 }], S(0) + 2, .5);
+  // test grid
+  const tg = add(root, `<div class="abs card" style="left:110px;top:460px;width:820px;height:330px;padding:22px 26px"><div style="font-size:24px;font-weight:800">🧪 linkding tests after cleanup</div><div style="display:flex;gap:30px;margin-top:10px"><div><div class="big g ps" style="font-size:72px">0</div><div class="lbl">passed</div></div><div><div class="big r fs" style="font-size:72px">0</div><div class="lbl">failed</div></div></div><div class="dots" style="display:flex;gap:10px;margin-top:20px"></div></div>`);
+  up(tg, S(1) - .2);
+  count(tg.querySelector('.ps'), 0, 1369, S(1) + .2, S(1) + 2); count(tg.querySelector('.fs'), 0, 11, S(1) + .6, S(1) + 2.2);
+  const dots = tg.querySelector('.dots');
+  for (let i = 0; i < 11; i++) { const d = add(dots, `<div style="width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;${i < 3 ? 'background:#334155;color:#94a3b8' : 'background:#dc2626;color:#fff'}">✕</div>`); pop(d, S(1) + 2.2 + i * .14, .35); }
+  const lg = add(tg, `<div class="lbl" style="margin-top:10px;font-size:18px"><span style="color:#94a3b8">■ 3 already failing upstream</span> &nbsp; <span class="r">■ 8 new: written for snapshots switched off</span></div>`); up(lg, S(1) + 3.6);
+  // refused PR
+  const pr = add(root, `<div class="abs card" style="left:1010px;top:220px;width:800px;height:570px;padding:30px;background:#0d1117;border-color:#30363d"><div style="font-size:28px;font-weight:800">Remove flag ld_enable_snapshots</div><div class="lbl mono" style="margin-top:8px">hoist/cleanup-ld_enable_snapshots → master</div><div style="margin-top:30px;display:flex;flex-direction:column;gap:14px"><div class="chip cg" style="font-size:20px">✓ flag shipped: treatment 100%</div><div class="chip cg" style="font-size:20px">✓ code edited by Hoist</div><div class="chip cr" style="font-size:20px">✕ 8 new test failures</div></div></div>`);
+  up(pr, S(0) + .6);
+  later(pr, [{ opacity: 1 }, { opacity: .5 }], S(2) + .2, .4);
+  const st = add(root, `<div class="stamp" style="left:1120px;top:470px;color:#ef4444;border-color:#ef4444;font-size:64px;background:rgba(20,5,8,.88)">PR refused</div>`); slam(st, S(2) + .3);
+  const hm = add(root, `<div class="abs chip ca" style="left:1150px;top:640px;font-size:24px">🧑‍💻 a human updates those 8 tests</div>`); pop(hm, S(2) + 1.8);
+};
+
+SC.outro = (root, D, S, E) => {
+  const logo = add(root, `<div class="abs" style="left:760px;top:170px;display:flex;align-items:center;gap:26px"><div style="width:130px;height:130px;border-radius:32px;background:linear-gradient(135deg,#22c55e,#15803d);display:flex;align-items:center;justify-content:center;font-size:80px;box-shadow:0 20px 70px rgba(34,197,94,.5)">⇡</div><div style="font-size:110px;font-weight:900;letter-spacing:-3px">Hoist</div></div>`);
+  pop(logo, .1, .7);
+  const names = ['Find', 'Migrate ✋', 'Prove', 'PR ✋', 'Experiment ✋', 'Review', 'Ship ✋', 'Cleanup ✋'];
+  const row = add(root, `<div class="abs" style="left:0;right:0;top:400px;display:flex;justify-content:center;gap:12px"></div>`);
+  names.forEach(n => add(row, `<div class="st done" style="font-size:24px;padding:12px 20px">✓ ${n}</div>`));
+  stagger(row.children, .6, .16, pop, .4);
+  const l = add(root, `<div class="abs" style="left:0;right:0;top:520px;text-align:center;font-size:30px;color:#cbd5e1;line-height:1.7">Every Flagsmith write through the <b style="color:#fff">Flagsmith MCP server</b> (Admin API fallbacks logged)<br>Experiment traffic <span class="simtag" style="font-size:20px;padding:5px 12px">SIMULATED</span> and labelled everywhere</div>`);
+  up(l, S(0) + 2);
+  const links = add(root, `<div class="abs" style="left:0;right:0;top:700px;display:flex;justify-content:center;gap:24px"><div class="chip cg" style="font-size:26px">github.com/shambhvi2006/hoist</div><div class="chip cx" style="font-size:26px">PR · github.com/shambhvi2006/linkding/pull/1</div></div>`);
+  stagger(links.children, S(1), .3, pop);
+};
+
+const LAYOUT = { hook: [-1, 0], problem: [-1, 0], pipeline: [-1, 0], find: [0, 0], migrate: [1, 0], prove: [2, 0], pr: [3, 0], experiment: [4, 1], broken: [5, 1], healthy: [6, 1], cleanup: [7, 0], outro: [8, 0] };
+
+window.__init = (name, D) => {
+  const root = document.getElementById('scene');
+  const S = (i) => D.sents[i].s, E = (i) => D.sents[i].e;
+  const [cur, sim] = LAYOUT[name];
+  if (!['hook', 'outro'].includes(name)) topbar(root, cur, sim);
+  SC[name](root, D, S, E);
+  subs(root, D);
+  // scene in/out
+  anim(root, [{ opacity: 0 }, { opacity: 1 }], 0, .3, 'linear');
+  later(root, [{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(6px)' }], D.dur - .3, .3, 'linear');
+  return Promise.all([...document.images].map(i => i.decode()));
+};
+window.__seek = (T) => {
+  document.getAnimations().forEach(a => { a.pause(); a.currentTime = T * 1000; });
+  TICK.forEach(f => f(T));
+};
+</script></body></html>
